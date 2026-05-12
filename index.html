@@ -3,117 +3,206 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dự toán chi phí Bản quyền USB Boot</title>
+    <title>Dự toán chi phí Bản quyền USB Boot & Cài Máy</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    animation: {
+                        blob: "blob 10s infinite",
+                    },
+                    keyframes: {
+                        blob: {
+                            "0%": { transform: "translate(0px, 0px) scale(1)" },
+                            "33%": { transform: "translate(30px, -50px) scale(1.1)" },
+                            "66%": { transform: "translate(-20px, 20px) scale(0.9)" },
+                            "100%": { transform: "translate(0px, 0px) scale(1)" }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
     <style>
-        /* Tùy chỉnh thanh cuộn cho bảng */
+        /* Tùy chỉnh thanh cuộn cho bảng tích hợp Glassmorphism - Dark Mode */
         ::-webkit-scrollbar {
-            height: 8px;
-            width: 8px;
+            height: 6px;
+            width: 6px;
         }
         ::-webkit-scrollbar-track {
-            background: #f1f5f9; 
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 4px;
         }
         ::-webkit-scrollbar-thumb {
-            background: #cbd5e1; 
+            background: rgba(148, 163, 184, 0.3); 
             border-radius: 4px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8; 
+            background: rgba(148, 163, 184, 0.6); 
         }
     </style>
 </head>
-<body class="min-h-screen bg-gray-50 text-gray-800 p-4 md:p-8 font-sans">
-    <div class="max-w-6xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200">
+<body class="min-h-screen bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 text-slate-300 p-4 md:p-8 font-sans relative overflow-x-hidden selection:bg-indigo-500/30 selection:text-indigo-200">
+    
+    <!-- Background Decorative Blobs -->
+    <div class="fixed top-[-10%] left-[-10%] w-[40vw] h-[40vw] rounded-full bg-indigo-600/20 mix-blend-screen filter blur-[100px] animate-blob pointer-events-none motion-reduce:animate-none"></div>
+    <div class="fixed top-[20%] right-[-10%] w-[35vw] h-[35vw] rounded-full bg-purple-600/20 mix-blend-screen filter blur-[100px] animate-blob pointer-events-none motion-reduce:animate-none" style="animation-delay: 2s;"></div>
+    <div class="fixed bottom-[-10%] left-[20%] w-[45vw] h-[45vw] rounded-full bg-blue-600/20 mix-blend-screen filter blur-[100px] animate-blob pointer-events-none motion-reduce:animate-none" style="animation-delay: 4s;"></div>
+
+    <!-- Main Glass Container -->
+    <div class="relative z-10 max-w-6xl mx-auto backdrop-blur-2xl bg-slate-900/50 border border-slate-700/50 shadow-[0_8px_32px_0_rgba(0,0,0,0.4)] rounded-3xl overflow-hidden flex flex-col">
         
         <!-- Header -->
-        <div class="bg-slate-800 p-6 text-white flex flex-col md:flex-row justify-between items-center gap-4">
-            <div>
-                <h1 class="text-2xl font-bold">Dự toán chi phí Bản quyền USB Boot</h1>
-                <p class="text-slate-300 text-sm mt-1">Dựa trên danh sách phần mềm từ hình ảnh cung cấp</p>
+        <div class="bg-slate-800/40 backdrop-blur-md border-b border-slate-700/50 p-6 md:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-center md:text-left">
+                <h1 class="text-2xl md:text-3xl font-bold text-white tracking-tight">Dự toán chi phí Bản quyền</h1>
+                <p class="text-slate-400 text-sm mt-1 font-medium">Lựa chọn cấu hình phù hợp với từng đối tượng khách hàng</p>
             </div>
             <button 
                 id="copyBtn"
-                class="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white py-2 px-4 rounded-lg font-medium transition-colors duration-200 cursor-pointer focus:ring-2 focus:ring-emerald-400 focus:outline-none"
+                class="flex items-center justify-center gap-2 bg-indigo-600/80 hover:bg-indigo-500/90 text-white border border-indigo-500/50 shadow-sm py-2.5 px-5 rounded-xl font-semibold transition-all duration-300 ease-in-out cursor-pointer focus:ring-4 focus:ring-indigo-400/30 focus:outline-none hover:shadow-md w-full md:w-auto"
             >
-                <svg id="copyIconDefault" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                <svg id="copyIconDefault" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy">
+                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
                 </svg>
-                <svg id="copyIconSuccess" class="hidden" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="20 6 9 17 4 12"></polyline>
+                <svg id="copyIconSuccess" class="hidden text-emerald-400" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check">
+                    <path d="M20 6 9 17l-5-5"/>
                 </svg>
                 <span id="copyBtnText">Copy cho Google Sheet</span>
             </button>
         </div>
 
+        <!-- Navigation Tabs -->
+        <div class="px-2 md:px-6 pt-6 flex gap-2 overflow-x-auto hide-scrollbar" id="tabContainer">
+            <button data-tab="tech" class="tab-btn flex items-center gap-2 px-5 py-3 rounded-t-xl font-semibold transition-all duration-300 ease-in-out cursor-pointer focus:outline-none focus:ring-2 focus:ring-indigo-500/50 whitespace-nowrap bg-indigo-600/20 text-indigo-300 border-b-2 border-indigo-500">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wrench"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                Cài Win Dạo (KTV)
+            </button>
+            <button data-tab="design" class="tab-btn flex items-center gap-2 px-5 py-3 rounded-t-xl font-semibold transition-all duration-300 ease-in-out cursor-pointer focus:outline-none focus:ring-2 focus:ring-purple-500/50 whitespace-nowrap bg-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800/40 border-b-2 border-transparent">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-palette"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+                Dân Design
+            </button>
+            <button data-tab="dev" class="tab-btn flex items-center gap-2 px-5 py-3 rounded-t-xl font-semibold transition-all duration-300 ease-in-out cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500/50 whitespace-nowrap bg-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800/40 border-b-2 border-transparent">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-terminal"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
+                Dân Dev
+            </button>
+        </div>
+
+        <!-- Filters: Tier & Billing Cycle -->
+        <div class="px-4 py-4 md:px-8 flex flex-col xl:flex-row justify-between items-start xl:items-center bg-slate-800/30 border-b border-slate-700/50 gap-5">
+            
+            <!-- Tier Selection -->
+            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3 w-full xl:w-auto">
+                <span class="text-slate-400 font-medium text-sm flex items-center gap-2 whitespace-nowrap">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2-1 4-2 7-2 2 0 5 1 7 2a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+                    Quy mô sử dụng:
+                </span>
+                <div class="flex p-1 bg-slate-950/50 rounded-xl border border-slate-700/50 shadow-inner w-full sm:w-auto overflow-x-auto hide-scrollbar">
+                    <button data-tier="community" class="tier-btn flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300 ease-in-out cursor-pointer focus:outline-none focus:ring-2 focus:ring-slate-500 whitespace-nowrap bg-transparent text-slate-400 hover:text-slate-200">
+                        Community (Free)
+                    </button>
+                    <button data-tier="personal" class="tier-btn flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300 ease-in-out cursor-pointer focus:outline-none focus:ring-2 focus:ring-indigo-500 whitespace-nowrap bg-transparent text-slate-400 hover:text-slate-200">
+                        Personal (Cá nhân)
+                    </button>
+                    <button data-tier="enterprise" class="tier-btn flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300 ease-in-out cursor-pointer focus:outline-none focus:ring-2 focus:ring-indigo-500 whitespace-nowrap bg-indigo-500 text-white shadow-md">
+                        Doanh nghiệp
+                    </button>
+                </div>
+            </div>
+
+            <!-- Billing Cycle Selection -->
+            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3 w-full xl:w-auto">
+                <span class="text-slate-400 font-medium text-sm flex items-center gap-2 whitespace-nowrap">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calendar-clock"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h5"/><path d="M17.5 17.5 16 16.3V14"/><circle cx="16" cy="16" r="6"/></svg>
+                    Chu kỳ thanh toán:
+                </span>
+                <div class="flex p-1 bg-slate-950/50 rounded-xl border border-slate-700/50 shadow-inner w-full sm:w-auto">
+                    <button data-billing="monthly" class="billing-btn flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300 ease-in-out cursor-pointer focus:outline-none focus:ring-2 focus:ring-slate-500 whitespace-nowrap bg-transparent text-slate-400 hover:text-slate-200">
+                        Theo Tháng
+                    </button>
+                    <button data-billing="yearly" class="billing-btn flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300 ease-in-out cursor-pointer focus:outline-none focus:ring-2 focus:ring-slate-500 whitespace-nowrap bg-slate-700 text-white shadow-md">
+                        Theo Năm
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
         <!-- Content (Table) -->
-        <div class="p-6 overflow-x-auto">
+        <div class="px-2 md:px-6 py-0 overflow-x-auto flex-grow bg-slate-900/30">
             <table class="w-full text-left border-collapse min-w-[600px]">
                 <thead>
-                    <tr class="bg-gray-100 text-gray-700 text-sm uppercase tracking-wider border-b-2 border-gray-300">
-                        <th class="p-3 font-semibold w-12 text-center">STT</th>
-                        <th class="p-3 font-semibold">Tên phần mềm / Hãng</th>
-                        <th class="p-3 font-semibold hidden md:table-cell">Phân loại</th>
-                        <th class="p-3 font-semibold hidden lg:table-cell">Hình thức Cấp phép</th>
-                        <th class="p-3 font-semibold text-right">Đơn giá (VNĐ)</th>
+                    <tr class="text-slate-300 text-sm uppercase tracking-wider border-b border-slate-700/50">
+                        <th class="p-4 font-bold w-12 text-center">STT</th>
+                        <th class="p-4 font-bold">Tên phần mềm / Hãng</th>
+                        <th class="p-4 font-bold hidden md:table-cell">Phân loại</th>
+                        <th class="p-4 font-bold hidden lg:table-cell">Cấp phép (<span id="colTierName">Doanh nghiệp</span>)</th>
+                        <th class="p-4 font-bold text-right">Đơn giá (VNĐ)</th>
                     </tr>
                 </thead>
-                <tbody id="tableBody" class="divide-y divide-gray-200">
+                <tbody id="tableBody" class="divide-y divide-slate-700/50">
                     <!-- Dữ liệu sẽ được render bằng JavaScript -->
                 </tbody>
             </table>
         </div>
 
         <!-- Totals Section -->
-        <div class="bg-gray-50 p-6 border-t border-gray-200 flex flex-col items-end">
-            <div class="w-full lg:w-1/2 space-y-3 text-sm md:text-base">
+        <div class="bg-slate-800/40 backdrop-blur-md border-t border-slate-700/50 p-6 md:px-8 flex flex-col items-end mt-auto">
+            <div class="w-full lg:w-1/2 space-y-4 text-sm md:text-base">
                 
                 <div class="flex justify-between items-center py-1">
-                    <span class="text-gray-600">Tổng chi phí bản quyền phần mềm:</span>
-                    <span id="totalSoftwareCost" class="font-semibold text-gray-900">0 ₫</span>
+                    <span class="text-slate-400 font-medium flex items-center gap-2">
+                        Tổng chi phí bản quyền phần mềm:
+                        <span id="billingBadge" class="text-xs bg-slate-700 text-slate-300 px-2 py-0.5 rounded-full">(Gói Năm)</span>
+                    </span>
+                    <span id="totalSoftwareCost" class="font-bold text-white">0 ₫</span>
                 </div>
                 
-                <div class="flex justify-between items-center py-2 border-b border-gray-200">
-                    <span class="text-gray-600">
-                        Công build Bộ cứu hộ: 
-                        <span class="block text-xs text-gray-500">(Tối ưu WinPE, tích hợp Driver, viết Scripts...)</span>
+                <div class="flex justify-between items-center py-3 border-b border-slate-700/50">
+                    <span class="text-slate-400 font-medium flex flex-col">
+                        <span id="buildFeeLabel">Công build Bộ cứu hộ (Một lần):</span>
+                        <span class="text-xs text-slate-500 font-normal mt-0.5" id="buildFeeDesc">(Tối ưu WinPE, tích hợp Driver, viết Scripts...)</span>
                     </span>
                     <div class="flex items-center">
                         <input 
                             type="number" 
                             id="buildFeeInput"
                             value="5000000"
-                            class="w-32 text-right p-1.5 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:outline-none transition-colors duration-200"
+                            class="w-36 text-right p-2 bg-slate-900/60 border border-slate-600/60 rounded-xl focus:bg-slate-800 focus:ring-4 focus:ring-indigo-400/30 focus:border-indigo-400/50 focus:outline-none transition-all duration-300 ease-in-out font-semibold text-white shadow-inner"
                         />
-                        <span class="ml-2 font-medium text-gray-900">VNĐ</span>
+                        <span class="ml-2 font-bold text-white">VNĐ</span>
                     </div>
                 </div>
 
                 <div class="flex justify-between items-center py-1">
-                    <span class="text-gray-700 font-medium">Cộng tiền hàng (Subtotal):</span>
-                    <span id="subTotal" class="font-bold text-gray-900">0 ₫</span>
+                    <span class="text-slate-400 font-medium">Cộng tiền hàng (Subtotal):</span>
+                    <span id="subTotal" class="font-bold text-white">0 ₫</span>
                 </div>
 
                 <div class="flex justify-between items-center py-1">
-                    <span class="text-gray-600">Thuế GTGT (VAT 10%):</span>
-                    <span id="vat" class="font-medium text-gray-900">0 ₫</span>
+                    <span class="text-slate-400 font-medium">Thuế GTGT (VAT 10%):</span>
+                    <span id="vat" class="font-bold text-white">0 ₫</span>
                 </div>
 
-                <div class="flex justify-between items-center py-3 mt-2 border-t-2 border-gray-800 text-lg md:text-xl">
-                    <span class="font-bold text-gray-900">TỔNG CỘNG (Grand Total):</span>
-                    <span id="grandTotal" class="font-bold text-blue-700">0 ₫</span>
+                <div class="flex justify-between items-center py-4 mt-3 border-t-2 border-slate-600/50 text-lg md:text-xl">
+                    <span class="font-extrabold text-white" id="grandTotalLabel">TỔNG KỲ ĐẦU TIÊN:</span>
+                    <span id="grandTotal" class="font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-400">0 ₫</span>
                 </div>
 
             </div>
         </div>
 
         <!-- Disclaimer -->
-        <div class="bg-amber-50 p-4 border-t border-amber-200 text-amber-800 text-sm">
-            <p class="flex items-start gap-2">
-                <svg class="w-5 h-5 flex-shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
-                <span>
-                    <strong>Lưu ý quan trọng:</strong> Vì USB Boot được dùng để sửa chữa trên <strong>nhiều máy tính khác nhau</strong>, nên về mặt luật pháp, bạn bắt buộc phải mua giấy phép dạng <strong>Technician (Kỹ thuật viên)</strong> hoặc bản thương mại. Giấy phép cá nhân (Home) rẻ hơn rất nhiều nhưng nếu cài vào USB đi sửa máy kiếm tiền là vi phạm EULA của nhà phát hành. Điều này giải thích tại sao tổng giá trị một chiếc USB Boot "sạch 100% bản quyền" lại đắt đỏ.
+        <div class="bg-amber-900/20 backdrop-blur-sm p-5 md:px-8 border-t border-amber-800/40 text-amber-200/90 text-sm leading-relaxed" id="disclaimerBox">
+            <p class="flex items-start gap-3">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-triangle-alert flex-shrink-0 mt-0.5 text-amber-400">
+                    <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+                    <path d="M12 9v4"/><path d="M12 17h.01"/>
+                </svg>
+                <span id="disclaimerText">
+                    <strong>Lưu ý quan trọng:</strong> Quy mô Doanh nghiệp đòi hỏi tuân thủ EULA nghiêm ngặt. Phần mềm dạng thuê bao sẽ trừ tiền định kỳ, trong khi công cài đặt/build hệ thống chỉ tính phí một lần.
                 </span>
             </p>
         </div>
@@ -121,73 +210,188 @@
     </div>
 
     <script>
-        // Dữ liệu phần mềm
-        const softwareData = [
-            { id: 1, name: 'MiniTool (Partition Wizard)', category: 'Phân vùng ổ cứng', licenseType: 'Technician License', price: 7500000 },
-            { id: 2, name: 'Acronis (Cyber Protect)', category: 'Sao lưu / Phục hồi', licenseType: 'Standard/Premium', price: 1500000 },
-            { id: 3, name: 'AOMEI (Partition Assistant)', category: 'Phân vùng / Backup', licenseType: 'Technician License', price: 7500000 },
-            { id: 4, name: 'EaseUS (Data Recovery/Partition)', category: 'Phục hồi dữ liệu', licenseType: 'Technician License', price: 7500000 },
-            { id: 5, name: 'Brave', category: 'Trình duyệt Web', licenseType: 'Miễn phí (Mã nguồn mở)', price: 0 },
-            { id: 6, name: 'Symantec (Ghost)', category: 'Triển khai hệ thống', licenseType: 'Enterprise (Ước tính)', price: 1250000 },
-            { id: 7, name: 'Macrium (Reflect)', category: 'Sao lưu / Phục hồi', licenseType: 'Technicians License', price: 8750000 },
-            { id: 8, name: 'R-Tools (R-Studio)', category: 'Phục hồi dữ liệu chuyên sâu', licenseType: 'Technician License', price: 22500000 },
-            { id: 9, name: 'TeraByte', category: 'Sao lưu hệ thống', licenseType: 'Pro License', price: 1000000 },
-            { id: 10, name: 'AIDA64', category: 'Kiểm tra phần cứng', licenseType: 'Engineer/Business', price: 5000000 },
-            { id: 11, name: 'CPUID (HWMonitor Pro)', category: 'Xem thông tin hệ thống', licenseType: 'Pro (Thương mại)', price: 600000 },
-            { id: 12, name: 'AnyDesk', category: 'Điều khiển từ xa', licenseType: 'Professional (1 năm)', price: 4500000 },
-            { id: 13, name: 'CrystalDisk', category: 'Kiểm tra sức khỏe ổ cứng', licenseType: 'Miễn phí', price: 0 },
-            { id: 14, name: 'Paragon Software', category: 'Quản lý ổ cứng', licenseType: 'Technician License', price: 10000000 },
-            { id: 15, name: 'HWiNFO', category: 'Xem thông tin phần cứng', licenseType: 'Pro (Thương mại)', price: 750000 },
-            { id: 16, name: 'LSOFT (Active@ Boot Disk)', category: 'Cứu hộ / Phục hồi', licenseType: 'Corporate/Tech License', price: 3750000 },
-            { id: 17, name: 'VideoLAN (VLC)', category: 'Giải trí đa phương tiện', licenseType: 'Miễn phí (Mã nguồn mở)', price: 0 },
-            { id: 18, name: 'AeroAdmin', category: 'Điều khiển từ xa', licenseType: 'Pro License (1 năm)', price: 1750000 },
-            { id: 19, name: 'SoftMaker', category: 'Tin học văn phòng', licenseType: 'Professional License', price: 2500000 },
-            { id: 20, name: 'Icecream Apps', category: 'Tiện ích (PDF, Screen...)', licenseType: 'Pro Pack', price: 2500000 },
-            { id: 21, name: 'VMware', category: 'Máy ảo', licenseType: 'Commercial License (Lịch sử)', price: 5000000 },
-            { id: 22, name: '7-Zip', category: 'Nén / Giải nén', licenseType: 'Miễn phí (Mã nguồn mở)', price: 0 },
-            { id: 23, name: 'DiskGenius', category: 'Quản lý phân vùng / Cứu dữ liệu', licenseType: 'Professional License', price: 2500000 },
-            { id: 24, name: 'TechPowerUp (GPU-Z)', category: 'Thông tin Card đồ họa', licenseType: 'Miễn phí', price: 0 }
-        ];
+        // Data Structure Update:
+        // isSub: true -> Has monthly and yearly pricing
+        // isSub: false -> Perpetual / One-time fee (price stays same regardless of toggle)
+        const databases = {
+            tech: [
+                { id: 1, name: 'MiniTool Partition Wizard', category: 'Phân vùng ổ cứng',
+                  tiers: { 
+                    community: { type: 'Free Edition', isSub: false, price: 0 }, 
+                    personal: { type: 'Pro (Vĩnh viễn)', isSub: false, price: 1500000 }, 
+                    enterprise: { type: 'Technician (Vĩnh viễn)', isSub: false, price: 7500000 } 
+                  } },
+                { id: 2, name: 'Acronis Cyber Protect', category: 'Sao lưu / Phục hồi',
+                  tiers: { 
+                    community: { type: 'Trial (30 ngày)', isSub: false, price: 0 }, 
+                    personal: { type: 'Standard (1 PC)', isSub: true, priceMonthly: 150000, priceYearly: 1500000 }, 
+                    enterprise: { type: 'Premium/Tech', isSub: true, priceMonthly: 300000, priceYearly: 3000000 } 
+                  } },
+                { id: 3, name: 'AOMEI Partition Assistant', category: 'Phân vùng / Backup',
+                  tiers: { 
+                    community: { type: 'Standard (Free)', isSub: false, price: 0 }, 
+                    personal: { type: 'Professional (Vĩnh viễn)', isSub: false, price: 1200000 }, 
+                    enterprise: { type: 'Technician (Vĩnh viễn)', isSub: false, price: 7500000 } 
+                  } },
+                { id: 4, name: 'EaseUS Data Recovery', category: 'Phục hồi dữ liệu',
+                  tiers: { 
+                    community: { type: 'Free (2GB)', isSub: false, price: 0 }, 
+                    personal: { type: 'Pro', isSub: true, priceMonthly: 200000, priceYearly: 1800000 }, 
+                    enterprise: { type: 'Technician', isSub: true, priceMonthly: 800000, priceYearly: 7500000 } 
+                  } },
+                { id: 5, name: 'Brave Browser', category: 'Trình duyệt Web',
+                  tiers: { community: { type: 'Open Source', isSub: false, price: 0 }, personal: { type: 'Open Source', isSub: false, price: 0 }, enterprise: { type: 'Open Source', isSub: false, price: 0 } } },
+                { id: 6, name: 'Symantec Ghost', category: 'Triển khai hệ thống',
+                  tiers: { community: { type: 'Không Free', isSub: false, price: 0 }, personal: { type: 'Ghost Suite (Vĩnh viễn)', isSub: false, price: 1250000 }, enterprise: { type: 'Enterprise (Vĩnh viễn)', isSub: false, price: 2500000 } } },
+                { id: 7, name: 'Macrium Reflect', category: 'Sao lưu / Phục hồi',
+                  tiers: { community: { type: 'Free (Cũ)', isSub: false, price: 0 }, personal: { type: 'Home (Vĩnh viễn)', isSub: false, price: 1800000 }, enterprise: { type: 'Tech (Vĩnh viễn)', isSub: false, price: 8750000 } } },
+                { id: 8, name: 'R-Studio', category: 'Phục hồi dữ liệu',
+                  tiers: { community: { type: 'Demo', isSub: false, price: 0 }, personal: { type: 'Standalone (Vĩnh viễn)', isSub: false, price: 2000000 }, enterprise: { type: 'Technician (Vĩnh viễn)', isSub: false, price: 22500000 } } },
+                { id: 9, name: 'TeraByte (Image for Win)', category: 'Sao lưu hệ thống',
+                  tiers: { community: { type: 'Trial (30 ngày)', isSub: false, price: 0 }, personal: { type: 'Standard (Vĩnh viễn)', isSub: false, price: 900000 }, enterprise: { type: 'Pro License (Vĩnh viễn)', isSub: false, price: 1500000 } } },
+                { id: 10, name: 'AIDA64', category: 'Kiểm tra phần cứng',
+                  tiers: { community: { type: 'Trial (30 ngày)', isSub: false, price: 0 }, personal: { type: 'Extreme (Vĩnh viễn)', isSub: false, price: 1200000 }, enterprise: { type: 'Engineer (Vĩnh viễn)', isSub: false, price: 5000000 } } },
+                { id: 11, name: 'HWMonitor Pro', category: 'Thông tin hệ thống',
+                  tiers: { community: { type: 'Free', isSub: false, price: 0 }, personal: { type: 'Standard (Vĩnh viễn)', isSub: false, price: 600000 }, enterprise: { type: 'Pro (Vĩnh viễn)', isSub: false, price: 1200000 } } },
+                { id: 12, name: 'AnyDesk', category: 'Điều khiển từ xa',
+                  tiers: { community: { type: 'Cá nhân (Free)', isSub: false, price: 0 }, personal: { type: 'Solo', isSub: true, priceMonthly: 350000, priceYearly: 3500000 }, enterprise: { type: 'Professional', isSub: true, priceMonthly: 450000, priceYearly: 4500000 } } },
+                { id: 13, name: 'Paragon Hard Disk Mgr', category: 'Quản lý ổ cứng',
+                  tiers: { community: { type: 'Community Free', isSub: false, price: 0 }, personal: { type: 'Advanced (Vĩnh viễn)', isSub: false, price: 2000000 }, enterprise: { type: 'Tech License (Vĩnh viễn)', isSub: false, price: 10000000 } } },
+                { id: 14, name: 'VMware Workstation Pro', category: 'Máy ảo',
+                  tiers: { community: { type: 'Free (Personal Use)', isSub: false, price: 0 }, personal: { type: 'Free (Personal Use)', isSub: false, price: 0 }, enterprise: { type: 'Commercial Sub', isSub: true, priceMonthly: 300000, priceYearly: 3000000 } } },
+                { id: 15, name: 'Oracle VM VirtualBox', category: 'Máy ảo',
+                  tiers: { community: { type: 'Open Source', isSub: false, price: 0 }, personal: { type: 'Open Source', isSub: false, price: 0 }, enterprise: { type: 'Ext Pack (Thương mại)', isSub: false, price: 1250000 } } }
+            ],
+            design: [
+                { id: 1, name: 'Adobe Creative Cloud', category: 'Đồ họa đa phương tiện',
+                  tiers: { community: { type: 'Trial (7 ngày)', isSub: false, price: 0 }, personal: { type: 'Cá nhân', isSub: true, priceMonthly: 1500000, priceYearly: 15500000 }, enterprise: { type: 'Teams', isSub: true, priceMonthly: 2500000, priceYearly: 25000000 } } },
+                { id: 2, name: 'Autodesk AutoCAD', category: 'Bản vẽ kỹ thuật (CAD)',
+                  tiers: { community: { type: 'Sinh viên (Free)', isSub: false, price: 0 }, personal: { type: 'AutoCAD LT', isSub: true, priceMonthly: 1200000, priceYearly: 12000000 }, enterprise: { type: 'Full 3D', isSub: true, priceMonthly: 4500000, priceYearly: 46800000 } } },
+                { id: 3, name: 'CorelDRAW Graphics Suite', category: 'Đồ họa Vector',
+                  tiers: { community: { type: 'Trial (15 ngày)', isSub: false, price: 0 }, personal: { type: 'Standard (Vĩnh viễn)', isSub: false, price: 8500000 }, enterprise: { type: 'Suite Pro (Vĩnh viễn)', isSub: false, price: 18500000 } } },
+                { id: 4, name: 'DaVinci Resolve', category: 'Dựng & Chỉnh màu Video',
+                  tiers: { community: { type: 'Free Edition', isSub: false, price: 0 }, personal: { type: 'Studio (Vĩnh viễn)', isSub: false, price: 7500000 }, enterprise: { type: 'Studio (Vĩnh viễn)', isSub: false, price: 7500000 } } },
+                { id: 5, name: 'Figma', category: 'UI/UX Design',
+                  tiers: { community: { type: 'Free (3 Files)', isSub: false, price: 0 }, personal: { type: 'Professional', isSub: true, priceMonthly: 350000, priceYearly: 3500000 }, enterprise: { type: 'Organization', isSub: true, priceMonthly: 1100000, priceYearly: 11500000 } } },
+                { id: 6, name: 'Maxon Cinema 4D', category: 'Đồ họa 3D',
+                  tiers: { community: { type: 'Trial (14 ngày)', isSub: false, price: 0 }, personal: { type: 'Cá nhân', isSub: true, priceMonthly: 1800000, priceYearly: 16500000 }, enterprise: { type: 'Teams', isSub: true, priceMonthly: 2500000, priceYearly: 22000000 } } },
+                { id: 7, name: 'Affinity Suite (All apps)', category: 'Đồ họa 2D',
+                  tiers: { community: { type: 'Trial (30 ngày)', isSub: false, price: 0 }, personal: { type: 'Universal (Vĩnh viễn)', isSub: false, price: 4200000 }, enterprise: { type: 'Business (Vĩnh viễn)', isSub: false, price: 4200000 } } },
+                { id: 8, name: 'Envato Elements', category: 'Thư viện Assets',
+                  tiers: { community: { type: 'Free Items', isSub: false, price: 0 }, personal: { type: 'Cá nhân', isSub: true, priceMonthly: 500000, priceYearly: 4000000 }, enterprise: { type: 'Teams', isSub: true, priceMonthly: 900000, priceYearly: 8500000 } } }
+            ],
+            dev: [
+                { id: 1, name: 'JetBrains All Products Pack', category: 'IDE (Web/Java...)',
+                  tiers: { community: { type: 'CE Free / Trial', isSub: false, price: 0 }, personal: { type: 'Cá nhân', isSub: true, priceMonthly: 750000, priceYearly: 7500000 }, enterprise: { type: 'Doanh nghiệp', isSub: true, priceMonthly: 1800000, priceYearly: 18000000 } } },
+                { id: 2, name: 'Microsoft Visual Studio', category: 'IDE (.NET/C++)',
+                  tiers: { community: { type: 'Community (Free)', isSub: false, price: 0 }, personal: { type: 'Professional', isSub: true, priceMonthly: 3000000, priceYearly: 30500000 }, enterprise: { type: 'Enterprise', isSub: true, priceMonthly: 15000000, priceYearly: 150000000 } } },
+                { id: 3, name: 'Docker Desktop', category: 'Môi trường Container',
+                  tiers: { community: { type: 'Free (Cá nhân)', isSub: false, price: 0 }, personal: { type: 'Pro', isSub: true, priceMonthly: 150000, priceYearly: 1500000 }, enterprise: { type: 'Business/User', isSub: true, priceMonthly: 750000, priceYearly: 7500000 } } },
+                { id: 4, name: 'Navicat Premium', category: 'Quản lý Cơ sở dữ liệu',
+                  tiers: { community: { type: 'Lite Free / Trial', isSub: false, price: 0 }, personal: { type: 'Non-com (Vĩnh viễn)', isSub: false, price: 16000000 }, enterprise: { type: 'Commercial (Vĩnh viễn)', isSub: false, price: 35000000 } } },
+                { id: 5, name: 'Postman', category: 'API Testing / API Dev',
+                  tiers: { community: { type: 'Free Tier', isSub: false, price: 0 }, personal: { type: 'Basic', isSub: true, priceMonthly: 350000, priceYearly: 3500000 }, enterprise: { type: 'Professional', isSub: true, priceMonthly: 850000, priceYearly: 8500000 } } },
+                { id: 6, name: 'GitHub Copilot', category: 'AI Assistant',
+                  tiers: { community: { type: 'Sinh viên (Free)', isSub: false, price: 0 }, personal: { type: 'Individual', isSub: true, priceMonthly: 250000, priceYearly: 2500000 }, enterprise: { type: 'Business', isSub: true, priceMonthly: 500000, priceYearly: 5000000 } } },
+                { id: 7, name: 'Visual Studio Code', category: 'Trình soạn thảo mã',
+                  tiers: { community: { type: 'Mã nguồn mở', isSub: false, price: 0 }, personal: { type: 'Mã nguồn mở', isSub: false, price: 0 }, enterprise: { type: 'Mã nguồn mở', isSub: false, price: 0 } } },
+                { id: 8, name: 'TablePlus', category: 'Quản lý CSDL (Nhẹ)',
+                  tiers: { community: { type: 'Free (2 Tabs)', isSub: false, price: 0 }, personal: { type: 'Basic (Vĩnh viễn)', isSub: false, price: 2200000 }, enterprise: { type: 'Standard (Vĩnh viễn)', isSub: false, price: 3000000 } } }
+            ]
+        };
 
-        // Format tiền tệ
+        // Trạng thái ứng dụng
+        let currentTab = 'tech';
+        let currentTier = 'enterprise'; 
+        let currentBilling = 'yearly'; // 'monthly' hoặc 'yearly'
+        let softwareData = databases[currentTab];
+
         const formatCurrency = (amount) => {
             return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount);
+        };
+
+        const uiConfig = {
+            tech: { label: "Công build Bộ cứu hộ (Một lần):", desc: "(Tối ưu WinPE, tích hợp Driver, viết Scripts...)" },
+            design: { label: "Công Cài đặt & Tối ưu Máy (Một lần):", desc: "(Cài đặt Windows/macOS chuẩn, cân màu màn hình, tối ưu VGA...)" },
+            dev: { label: "Công Cài đặt Môi trường (Một lần):", desc: "(Cấu hình Path, Docker, IDEs, WSL2, Git, SSH Keys...)" }
+        };
+
+        const tierDisclaimers = {
+            community: "<strong>Lưu ý:</strong> Gói Cộng đồng đa phần sử dụng phần mềm miễn phí, open source hoặc giới hạn tính năng. Chi phí chủ yếu nằm ở công sức cài đặt của kỹ thuật viên.",
+            personal: "<strong>Lưu ý:</strong> Giấy phép Cá nhân (Personal/Home) có mức giá phải chăng, chỉ hợp pháp khi sử dụng phi thương mại trên 1 thiết bị. Các phần mềm Thuê bao sẽ được làm mới định kỳ.",
+            enterprise: "<strong>Lưu ý:</strong> Quy mô Doanh nghiệp đòi hỏi tuân thủ EULA nghiêm ngặt. Phần mềm dạng thuê bao sẽ thanh toán định kỳ, trong khi công setup/cài đặt máy chỉ tính phí lần đầu."
         };
 
         // Render bảng dữ liệu
         const renderTable = () => {
             const tableBody = document.getElementById('tableBody');
-            tableBody.innerHTML = ''; // Clear table
+            tableBody.innerHTML = ''; 
 
             softwareData.forEach((item, index) => {
                 const tr = document.createElement('tr');
-                tr.className = 'hover:bg-blue-50 transition-colors duration-150';
+                tr.className = 'hover:bg-slate-800/60 transition-colors duration-300 ease-in-out';
                 
-                const licenseStyle = item.price === 0 
-                    ? 'bg-green-100 text-green-800' 
-                    : 'bg-blue-100 text-blue-800';
+                const tierData = item.tiers[currentTier];
                 
-                const priceText = item.price === 0 ? 'Miễn phí' : formatCurrency(item.price);
+                // Logic tính giá theo chu kỳ nếu là Subscription
+                let finalPrice = 0;
+                let displayType = tierData.type;
+
+                if (tierData.isSub) {
+                    finalPrice = currentBilling === 'monthly' ? tierData.priceMonthly : tierData.priceYearly;
+                    displayType += currentBilling === 'monthly' ? ' (Tháng)' : ' (Năm)';
+                } else {
+                    finalPrice = tierData.price;
+                }
+
+                const priceText = finalPrice === 0 ? 'Miễn phí' : formatCurrency(finalPrice);
+
+                // Styling dựa trên loại giấy phép
+                let licenseStyle = 'bg-slate-800 text-slate-300 border border-slate-700 shadow-sm';
+                if (finalPrice === 0) {
+                    licenseStyle = 'bg-emerald-900/40 text-emerald-300 border border-emerald-800/50 shadow-sm backdrop-blur-sm';
+                } else if (!tierData.isSub) {
+                    // Mua đứt Vĩnh viễn -> Màu Chàm
+                    licenseStyle = 'bg-indigo-900/40 text-indigo-300 border border-indigo-800/50 shadow-sm backdrop-blur-sm'; 
+                } else {
+                    // Thuê bao -> Màu Hổ phách
+                    licenseStyle = 'bg-amber-900/40 text-amber-300 border border-amber-800/50 shadow-sm backdrop-blur-sm'; 
+                }
 
                 tr.innerHTML = `
-                    <td class="p-3 text-gray-500 text-center">${index + 1}</td>
-                    <td class="p-3 font-medium text-gray-900">${item.name}</td>
-                    <td class="p-3 text-gray-600 hidden md:table-cell">${item.category}</td>
-                    <td class="p-3 text-gray-600 hidden lg:table-cell">
-                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${licenseStyle}">
-                            ${item.licenseType}
+                    <td class="p-4 text-slate-400 text-center font-medium">${index + 1}</td>
+                    <td class="p-4 font-semibold text-white">${item.name}</td>
+                    <td class="p-4 text-slate-400 hidden md:table-cell">${item.category}</td>
+                    <td class="p-4 text-slate-400 hidden lg:table-cell">
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold ${licenseStyle}">
+                            ${displayType}
                         </span>
                     </td>
-                    <td class="p-3 text-right font-medium text-gray-900">${priceText}</td>
+                    <td class="p-4 text-right font-bold text-white">${priceText}</td>
                 `;
                 tableBody.appendChild(tr);
             });
+
+            const tierNames = { community: 'Cộng đồng', personal: 'Cá nhân', enterprise: 'Doanh nghiệp' };
+            document.getElementById('colTierName').innerText = tierNames[currentTier];
+            
+            // Cập nhật text badge "Gói Tháng/Năm"
+            const badge = document.getElementById('billingBadge');
+            if (currentTier === 'community') {
+                badge.innerText = '(Miễn phí)';
+            } else {
+                badge.innerText = currentBilling === 'monthly' ? '(Gói Tháng)' : '(Gói Năm)';
+            }
         };
 
         // Tính toán các tổng số
-        const totalSoftwareCost = softwareData.reduce((acc, item) => acc + item.price, 0);
-        
         const calculateTotals = () => {
+            const totalSoftwareCost = softwareData.reduce((acc, item) => {
+                const t = item.tiers[currentTier];
+                let itemPrice = t.isSub ? (currentBilling === 'monthly' ? t.priceMonthly : t.priceYearly) : t.price;
+                return acc + itemPrice;
+            }, 0);
+
             const buildFeeInput = document.getElementById('buildFeeInput');
             const buildFee = Number(buildFeeInput.value) || 0;
             
@@ -195,33 +399,140 @@
             const vat = subTotal * 0.1;
             const grandTotal = subTotal + vat;
 
-            // Cập nhật DOM
             document.getElementById('totalSoftwareCost').innerText = formatCurrency(totalSoftwareCost);
             document.getElementById('subTotal').innerText = formatCurrency(subTotal);
             document.getElementById('vat').innerText = formatCurrency(vat);
-            document.getElementById('grandTotal').innerText = formatCurrency(grandTotal);
+            
+            const grandTotalEl = document.getElementById('grandTotal');
+            grandTotalEl.innerText = formatCurrency(grandTotal);
+            
+            grandTotalEl.className = 'font-extrabold text-transparent bg-clip-text ';
+            if (currentTab === 'tech') grandTotalEl.classList.add('bg-gradient-to-r', 'from-indigo-400', 'to-purple-400');
+            else if (currentTab === 'design') grandTotalEl.classList.add('bg-gradient-to-r', 'from-purple-400', 'to-pink-400');
+            else grandTotalEl.classList.add('bg-gradient-to-r', 'from-blue-400', 'to-cyan-400');
         };
 
-        // Xử lý sự kiện Copy TSV (Tab-Separated Values)
+        const adjustDefaultFee = () => {
+            const buildFeeInput = document.getElementById('buildFeeInput');
+            let baseFee = 0;
+            if (currentTab === 'tech') {
+                if (currentTier === 'community') baseFee = 500000;
+                else if (currentTier === 'personal') baseFee = 1500000;
+                else baseFee = 5000000;
+            } else if (currentTab === 'design') {
+                if (currentTier === 'community') baseFee = 300000;
+                else if (currentTier === 'personal') baseFee = 1000000;
+                else baseFee = 2500000;
+            } else if (currentTab === 'dev') {
+                if (currentTier === 'community') baseFee = 500000;
+                else if (currentTier === 'personal') baseFee = 1500000;
+                else baseFee = 4000000;
+            }
+            buildFeeInput.value = baseFee;
+        };
+
+        const handleTabSwitch = (e) => {
+            const btn = e.currentTarget;
+            const newTab = btn.getAttribute('data-tab');
+            if (newTab === currentTab) return;
+
+            currentTab = newTab;
+            softwareData = databases[currentTab];
+
+            document.querySelectorAll('.tab-btn').forEach(t => {
+                t.className = "tab-btn flex items-center gap-2 px-5 py-3 rounded-t-xl font-semibold transition-all duration-300 ease-in-out cursor-pointer focus:outline-none whitespace-nowrap bg-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800/40 border-b-2 border-transparent";
+            });
+
+            if (currentTab === 'tech') {
+                btn.className = "tab-btn flex items-center gap-2 px-5 py-3 rounded-t-xl font-semibold transition-all duration-300 ease-in-out cursor-pointer focus:outline-none focus:ring-2 focus:ring-indigo-500/50 whitespace-nowrap bg-indigo-600/20 text-indigo-300 border-b-2 border-indigo-500";
+            } else if (currentTab === 'design') {
+                btn.className = "tab-btn flex items-center gap-2 px-5 py-3 rounded-t-xl font-semibold transition-all duration-300 ease-in-out cursor-pointer focus:outline-none focus:ring-2 focus:ring-purple-500/50 whitespace-nowrap bg-purple-600/20 text-purple-300 border-b-2 border-purple-500";
+            } else if (currentTab === 'dev') {
+                btn.className = "tab-btn flex items-center gap-2 px-5 py-3 rounded-t-xl font-semibold transition-all duration-300 ease-in-out cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500/50 whitespace-nowrap bg-blue-600/20 text-blue-300 border-b-2 border-blue-500";
+            }
+
+            document.getElementById('buildFeeLabel').innerText = uiConfig[currentTab].label;
+            document.getElementById('buildFeeDesc').innerText = uiConfig[currentTab].desc;
+            adjustDefaultFee();
+            renderTable();
+            calculateTotals();
+        };
+
+        const handleTierSwitch = (e) => {
+            const btn = e.currentTarget;
+            const newTier = btn.getAttribute('data-tier');
+            if (newTier === currentTier) return;
+
+            currentTier = newTier;
+
+            document.querySelectorAll('.tier-btn').forEach(t => {
+                t.className = "tier-btn flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300 ease-in-out cursor-pointer focus:outline-none focus:ring-2 whitespace-nowrap bg-transparent text-slate-400 hover:text-slate-200";
+            });
+            
+            btn.classList.remove('bg-transparent', 'text-slate-400', 'hover:text-slate-200');
+            btn.classList.add('bg-indigo-500', 'text-white', 'shadow-md', 'focus:ring-indigo-500');
+
+            document.getElementById('disclaimerText').innerHTML = tierDisclaimers[currentTier];
+            adjustDefaultFee();
+            renderTable();
+            calculateTotals();
+        };
+
+        const handleBillingSwitch = (e) => {
+            const btn = e.currentTarget;
+            const newBilling = btn.getAttribute('data-billing');
+            if (newBilling === currentBilling) return;
+
+            currentBilling = newBilling;
+
+            document.querySelectorAll('.billing-btn').forEach(t => {
+                t.className = "billing-btn flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300 ease-in-out cursor-pointer focus:outline-none focus:ring-2 focus:ring-slate-500 whitespace-nowrap bg-transparent text-slate-400 hover:text-slate-200";
+            });
+
+            btn.classList.remove('bg-transparent', 'text-slate-400', 'hover:text-slate-200');
+            btn.classList.add('bg-slate-700', 'text-white', 'shadow-md');
+
+            renderTable();
+            calculateTotals();
+        };
+
         const handleCopyToGoogleSheet = () => {
+            const totalSoftwareCost = softwareData.reduce((acc, item) => {
+                const t = item.tiers[currentTier];
+                return acc + (t.isSub ? (currentBilling === 'monthly' ? t.priceMonthly : t.priceYearly) : t.price);
+            }, 0);
+            
             const buildFee = Number(document.getElementById('buildFeeInput').value) || 0;
             const subTotal = totalSoftwareCost + buildFee;
             const vat = subTotal * 0.1;
             const grandTotal = subTotal + vat;
 
-            let tsv = "STT\tTên phần mềm / Hãng\tPhân loại\tHình thức Cấp phép (Ước tính)\tĐơn giá (VNĐ)\n";
+            let tabNameText = document.querySelector(`.tab-btn[data-tab="${currentTab}"]`).innerText.trim();
+            let tierNames = { community: 'CỘNG ĐỒNG (FREE)', personal: 'CÁ NHÂN', enterprise: 'DOANH NGHIỆP' };
+            let billingName = currentTier === 'community' ? '' : (currentBilling === 'monthly' ? ' (GÓI THÁNG)' : ' (GÓI NĂM)');
+            
+            let tsv = `BẢNG GIÁ ƯỚC TÍNH - GÓI: ${tabNameText.toUpperCase()} | QUY MÔ: ${tierNames[currentTier]}${billingName}\n\n`;
+            tsv += "STT\tTên phần mềm / Hãng\tPhân loại\tHình thức Cấp phép (Ước tính)\tĐơn giá (VNĐ)\n";
             
             softwareData.forEach((item, index) => {
-                tsv += `${index + 1}\t${item.name}\t${item.category}\t${item.licenseType}\t${item.price}\n`;
+                const t = item.tiers[currentTier];
+                let displayType = t.type;
+                let price = t.price;
+                if(t.isSub) {
+                    displayType += currentBilling === 'monthly' ? ' (Tháng)' : ' (Năm)';
+                    price = currentBilling === 'monthly' ? t.priceMonthly : t.priceYearly;
+                }
+                tsv += `${index + 1}\t${item.name}\t${item.category}\t${displayType}\t${price}\n`;
             });
 
+            const feeLabel = document.getElementById('buildFeeLabel').innerText;
+
             tsv += `\n\t\t\tTổng chi phí phần mềm\t${totalSoftwareCost}\n`;
-            tsv += `\t\t\tCông build Bộ cứu hộ (Tối ưu WinPE, Drivers, Scripts)\t${buildFee}\n`;
+            tsv += `\t\t\t${feeLabel}\t${buildFee}\n`;
             tsv += `\t\t\tCộng tiền hàng (Subtotal)\t${subTotal}\n`;
             tsv += `\t\t\tThuế GTGT (VAT 10%)\t${vat}\n`;
-            tsv += `\t\t\tTỔNG CỘNG TIỀN THANH TOÁN\t${grandTotal}\n`;
+            tsv += `\t\t\tTỔNG CỘNG THANH TOÁN KỲ ĐẦU\t${grandTotal}\n`;
 
-            // Thực hiện Copy sử dụng textarea ẩn (fallback an toàn trong mọi môi trường web/iframe)
             const textArea = document.createElement("textarea");
             textArea.value = tsv;
             document.body.appendChild(textArea);
@@ -232,38 +543,42 @@
                 showCopySuccessFeedback();
             } catch (err) {
                 console.error('Không thể copy', err);
-                alert("Không thể copy, vui lòng thử lại!");
             }
             document.body.removeChild(textArea);
         };
 
-        // Phản hồi UI khi copy thành công
         const showCopySuccessFeedback = () => {
             const btnText = document.getElementById('copyBtnText');
             const defaultIcon = document.getElementById('copyIconDefault');
             const successIcon = document.getElementById('copyIconSuccess');
+            const btn = document.getElementById('copyBtn');
 
             btnText.innerText = 'Đã Copy!';
             defaultIcon.classList.add('hidden');
             successIcon.classList.remove('hidden');
+            btn.classList.remove('bg-indigo-600/80', 'border-indigo-500/50');
+            btn.classList.add('bg-emerald-600/80', 'border-emerald-500/50');
 
             setTimeout(() => {
                 btnText.innerText = 'Copy cho Google Sheet';
                 defaultIcon.classList.remove('hidden');
                 successIcon.classList.add('hidden');
+                btn.classList.add('bg-indigo-600/80', 'border-indigo-500/50');
+                btn.classList.remove('bg-emerald-600/80', 'border-emerald-500/50');
             }, 2000);
         };
 
-        // Gắn sự kiện (Event Listeners)
+        // Event Listeners
         document.addEventListener('DOMContentLoaded', () => {
             renderTable();
             calculateTotals();
 
-            // Lắng nghe thay đổi khi nhập tiền "Công build"
             document.getElementById('buildFeeInput').addEventListener('input', calculateTotals);
-            
-            // Nút copy
             document.getElementById('copyBtn').addEventListener('click', handleCopyToGoogleSheet);
+
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', handleTabSwitch));
+            document.querySelectorAll('.tier-btn').forEach(btn => btn.addEventListener('click', handleTierSwitch));
+            document.querySelectorAll('.billing-btn').forEach(btn => btn.addEventListener('click', handleBillingSwitch));
         });
     </script>
 </body>
