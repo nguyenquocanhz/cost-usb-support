@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dự toán chi phí Bản quyền USB Boot</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Tùy chỉnh thanh cuộn cho bảng */
+        ::-webkit-scrollbar {
+            height: 8px;
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-800 p-4 md:p-8 font-sans">
+    <div class="max-w-6xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200">
+        
+        <!-- Header -->
+        <div class="bg-slate-800 p-6 text-white flex flex-col md:flex-row justify-between items-center gap-4">
+            <div>
+                <h1 class="text-2xl font-bold">Dự toán chi phí Bản quyền USB Boot</h1>
+                <p class="text-slate-300 text-sm mt-1">Dựa trên danh sách phần mềm từ hình ảnh cung cấp</p>
+            </div>
+            <button 
+                id="copyBtn"
+                class="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white py-2 px-4 rounded-lg font-medium transition-colors duration-200 cursor-pointer focus:ring-2 focus:ring-emerald-400 focus:outline-none"
+            >
+                <svg id="copyIconDefault" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <svg id="copyIconSuccess" class="hidden" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span id="copyBtnText">Copy cho Google Sheet</span>
+            </button>
+        </div>
+
+        <!-- Content (Table) -->
+        <div class="p-6 overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[600px]">
+                <thead>
+                    <tr class="bg-gray-100 text-gray-700 text-sm uppercase tracking-wider border-b-2 border-gray-300">
+                        <th class="p-3 font-semibold w-12 text-center">STT</th>
+                        <th class="p-3 font-semibold">Tên phần mềm / Hãng</th>
+                        <th class="p-3 font-semibold hidden md:table-cell">Phân loại</th>
+                        <th class="p-3 font-semibold hidden lg:table-cell">Hình thức Cấp phép</th>
+                        <th class="p-3 font-semibold text-right">Đơn giá (VNĐ)</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody" class="divide-y divide-gray-200">
+                    <!-- Dữ liệu sẽ được render bằng JavaScript -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Totals Section -->
+        <div class="bg-gray-50 p-6 border-t border-gray-200 flex flex-col items-end">
+            <div class="w-full lg:w-1/2 space-y-3 text-sm md:text-base">
+                
+                <div class="flex justify-between items-center py-1">
+                    <span class="text-gray-600">Tổng chi phí bản quyền phần mềm:</span>
+                    <span id="totalSoftwareCost" class="font-semibold text-gray-900">0 ₫</span>
+                </div>
+                
+                <div class="flex justify-between items-center py-2 border-b border-gray-200">
+                    <span class="text-gray-600">
+                        Công build Bộ cứu hộ: 
+                        <span class="block text-xs text-gray-500">(Tối ưu WinPE, tích hợp Driver, viết Scripts...)</span>
+                    </span>
+                    <div class="flex items-center">
+                        <input 
+                            type="number" 
+                            id="buildFeeInput"
+                            value="5000000"
+                            class="w-32 text-right p-1.5 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:outline-none transition-colors duration-200"
+                        />
+                        <span class="ml-2 font-medium text-gray-900">VNĐ</span>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center py-1">
+                    <span class="text-gray-700 font-medium">Cộng tiền hàng (Subtotal):</span>
+                    <span id="subTotal" class="font-bold text-gray-900">0 ₫</span>
+                </div>
+
+                <div class="flex justify-between items-center py-1">
+                    <span class="text-gray-600">Thuế GTGT (VAT 10%):</span>
+                    <span id="vat" class="font-medium text-gray-900">0 ₫</span>
+                </div>
+
+                <div class="flex justify-between items-center py-3 mt-2 border-t-2 border-gray-800 text-lg md:text-xl">
+                    <span class="font-bold text-gray-900">TỔNG CỘNG (Grand Total):</span>
+                    <span id="grandTotal" class="font-bold text-blue-700">0 ₫</span>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Disclaimer -->
+        <div class="bg-amber-50 p-4 border-t border-amber-200 text-amber-800 text-sm">
+            <p class="flex items-start gap-2">
+                <svg class="w-5 h-5 flex-shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                <span>
+                    <strong>Lưu ý quan trọng:</strong> Vì USB Boot được dùng để sửa chữa trên <strong>nhiều máy tính khác nhau</strong>, nên về mặt luật pháp, bạn bắt buộc phải mua giấy phép dạng <strong>Technician (Kỹ thuật viên)</strong> hoặc bản thương mại. Giấy phép cá nhân (Home) rẻ hơn rất nhiều nhưng nếu cài vào USB đi sửa máy kiếm tiền là vi phạm EULA của nhà phát hành. Điều này giải thích tại sao tổng giá trị một chiếc USB Boot "sạch 100% bản quyền" lại đắt đỏ.
+                </span>
+            </p>
+        </div>
+
+    </div>
+
+    <script>
+        // Dữ liệu phần mềm
+        const softwareData = [
+            { id: 1, name: 'MiniTool (Partition Wizard)', category: 'Phân vùng ổ cứng', licenseType: 'Technician License', price: 7500000 },
+            { id: 2, name: 'Acronis (Cyber Protect)', category: 'Sao lưu / Phục hồi', licenseType: 'Standard/Premium', price: 1500000 },
+            { id: 3, name: 'AOMEI (Partition Assistant)', category: 'Phân vùng / Backup', licenseType: 'Technician License', price: 7500000 },
+            { id: 4, name: 'EaseUS (Data Recovery/Partition)', category: 'Phục hồi dữ liệu', licenseType: 'Technician License', price: 7500000 },
+            { id: 5, name: 'Brave', category: 'Trình duyệt Web', licenseType: 'Miễn phí (Mã nguồn mở)', price: 0 },
+            { id: 6, name: 'Symantec (Ghost)', category: 'Triển khai hệ thống', licenseType: 'Enterprise (Ước tính)', price: 1250000 },
+            { id: 7, name: 'Macrium (Reflect)', category: 'Sao lưu / Phục hồi', licenseType: 'Technicians License', price: 8750000 },
+            { id: 8, name: 'R-Tools (R-Studio)', category: 'Phục hồi dữ liệu chuyên sâu', licenseType: 'Technician License', price: 22500000 },
+            { id: 9, name: 'TeraByte', category: 'Sao lưu hệ thống', licenseType: 'Pro License', price: 1000000 },
+            { id: 10, name: 'AIDA64', category: 'Kiểm tra phần cứng', licenseType: 'Engineer/Business', price: 5000000 },
+            { id: 11, name: 'CPUID (HWMonitor Pro)', category: 'Xem thông tin hệ thống', licenseType: 'Pro (Thương mại)', price: 600000 },
+            { id: 12, name: 'AnyDesk', category: 'Điều khiển từ xa', licenseType: 'Professional (1 năm)', price: 4500000 },
+            { id: 13, name: 'CrystalDisk', category: 'Kiểm tra sức khỏe ổ cứng', licenseType: 'Miễn phí', price: 0 },
+            { id: 14, name: 'Paragon Software', category: 'Quản lý ổ cứng', licenseType: 'Technician License', price: 10000000 },
+            { id: 15, name: 'HWiNFO', category: 'Xem thông tin phần cứng', licenseType: 'Pro (Thương mại)', price: 750000 },
+            { id: 16, name: 'LSOFT (Active@ Boot Disk)', category: 'Cứu hộ / Phục hồi', licenseType: 'Corporate/Tech License', price: 3750000 },
+            { id: 17, name: 'VideoLAN (VLC)', category: 'Giải trí đa phương tiện', licenseType: 'Miễn phí (Mã nguồn mở)', price: 0 },
+            { id: 18, name: 'AeroAdmin', category: 'Điều khiển từ xa', licenseType: 'Pro License (1 năm)', price: 1750000 },
+            { id: 19, name: 'SoftMaker', category: 'Tin học văn phòng', licenseType: 'Professional License', price: 2500000 },
+            { id: 20, name: 'Icecream Apps', category: 'Tiện ích (PDF, Screen...)', licenseType: 'Pro Pack', price: 2500000 },
+            { id: 21, name: 'VMware', category: 'Máy ảo', licenseType: 'Commercial License (Lịch sử)', price: 5000000 },
+            { id: 22, name: '7-Zip', category: 'Nén / Giải nén', licenseType: 'Miễn phí (Mã nguồn mở)', price: 0 },
+            { id: 23, name: 'DiskGenius', category: 'Quản lý phân vùng / Cứu dữ liệu', licenseType: 'Professional License', price: 2500000 },
+            { id: 24, name: 'TechPowerUp (GPU-Z)', category: 'Thông tin Card đồ họa', licenseType: 'Miễn phí', price: 0 }
+        ];
+
+        // Format tiền tệ
+        const formatCurrency = (amount) => {
+            return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount);
+        };
+
+        // Render bảng dữ liệu
+        const renderTable = () => {
+            const tableBody = document.getElementById('tableBody');
+            tableBody.innerHTML = ''; // Clear table
+
+            softwareData.forEach((item, index) => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-blue-50 transition-colors duration-150';
+                
+                const licenseStyle = item.price === 0 
+                    ? 'bg-green-100 text-green-800' 
+                    : 'bg-blue-100 text-blue-800';
+                
+                const priceText = item.price === 0 ? 'Miễn phí' : formatCurrency(item.price);
+
+                tr.innerHTML = `
+                    <td class="p-3 text-gray-500 text-center">${index + 1}</td>
+                    <td class="p-3 font-medium text-gray-900">${item.name}</td>
+                    <td class="p-3 text-gray-600 hidden md:table-cell">${item.category}</td>
+                    <td class="p-3 text-gray-600 hidden lg:table-cell">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${licenseStyle}">
+                            ${item.licenseType}
+                        </span>
+                    </td>
+                    <td class="p-3 text-right font-medium text-gray-900">${priceText}</td>
+                `;
+                tableBody.appendChild(tr);
+            });
+        };
+
+        // Tính toán các tổng số
+        const totalSoftwareCost = softwareData.reduce((acc, item) => acc + item.price, 0);
+        
+        const calculateTotals = () => {
+            const buildFeeInput = document.getElementById('buildFeeInput');
+            const buildFee = Number(buildFeeInput.value) || 0;
+            
+            const subTotal = totalSoftwareCost + buildFee;
+            const vat = subTotal * 0.1;
+            const grandTotal = subTotal + vat;
+
+            // Cập nhật DOM
+            document.getElementById('totalSoftwareCost').innerText = formatCurrency(totalSoftwareCost);
+            document.getElementById('subTotal').innerText = formatCurrency(subTotal);
+            document.getElementById('vat').innerText = formatCurrency(vat);
+            document.getElementById('grandTotal').innerText = formatCurrency(grandTotal);
+        };
+
+        // Xử lý sự kiện Copy TSV (Tab-Separated Values)
+        const handleCopyToGoogleSheet = () => {
+            const buildFee = Number(document.getElementById('buildFeeInput').value) || 0;
+            const subTotal = totalSoftwareCost + buildFee;
+            const vat = subTotal * 0.1;
+            const grandTotal = subTotal + vat;
+
+            let tsv = "STT\tTên phần mềm / Hãng\tPhân loại\tHình thức Cấp phép (Ước tính)\tĐơn giá (VNĐ)\n";
+            
+            softwareData.forEach((item, index) => {
+                tsv += `${index + 1}\t${item.name}\t${item.category}\t${item.licenseType}\t${item.price}\n`;
+            });
+
+            tsv += `\n\t\t\tTổng chi phí phần mềm\t${totalSoftwareCost}\n`;
+            tsv += `\t\t\tCông build Bộ cứu hộ (Tối ưu WinPE, Drivers, Scripts)\t${buildFee}\n`;
+            tsv += `\t\t\tCộng tiền hàng (Subtotal)\t${subTotal}\n`;
+            tsv += `\t\t\tThuế GTGT (VAT 10%)\t${vat}\n`;
+            tsv += `\t\t\tTỔNG CỘNG TIỀN THANH TOÁN\t${grandTotal}\n`;
+
+            // Thực hiện Copy sử dụng textarea ẩn (fallback an toàn trong mọi môi trường web/iframe)
+            const textArea = document.createElement("textarea");
+            textArea.value = tsv;
+            document.body.appendChild(textArea);
+            textArea.select();
+            
+            try {
+                document.execCommand('copy');
+                showCopySuccessFeedback();
+            } catch (err) {
+                console.error('Không thể copy', err);
+                alert("Không thể copy, vui lòng thử lại!");
+            }
+            document.body.removeChild(textArea);
+        };
+
+        // Phản hồi UI khi copy thành công
+        const showCopySuccessFeedback = () => {
+            const btnText = document.getElementById('copyBtnText');
+            const defaultIcon = document.getElementById('copyIconDefault');
+            const successIcon = document.getElementById('copyIconSuccess');
+
+            btnText.innerText = 'Đã Copy!';
+            defaultIcon.classList.add('hidden');
+            successIcon.classList.remove('hidden');
+
+            setTimeout(() => {
+                btnText.innerText = 'Copy cho Google Sheet';
+                defaultIcon.classList.remove('hidden');
+                successIcon.classList.add('hidden');
+            }, 2000);
+        };
+
+        // Gắn sự kiện (Event Listeners)
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTable();
+            calculateTotals();
+
+            // Lắng nghe thay đổi khi nhập tiền "Công build"
+            document.getElementById('buildFeeInput').addEventListener('input', calculateTotals);
+            
+            // Nút copy
+            document.getElementById('copyBtn').addEventListener('click', handleCopyToGoogleSheet);
+        });
+    </script>
+</body>
+</html>
