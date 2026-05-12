@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dự toán chi phí Bản quyền USB Boot & Cài Máy</title>
+    <title>Dự toán chi phí Bản quyền & IT Setup</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -41,9 +41,16 @@
         ::-webkit-scrollbar-thumb:hover {
             background: rgba(148, 163, 184, 0.6); 
         }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
     </style>
 </head>
-<body class="min-h-screen bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 text-slate-300 p-4 md:p-8 font-sans relative overflow-x-hidden selection:bg-indigo-500/30 selection:text-indigo-200">
+<body class="min-h-screen bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 text-slate-300 p-2 sm:p-4 md:p-8 font-sans relative overflow-x-hidden selection:bg-indigo-500/30 selection:text-indigo-200">
     
     <!-- Background Decorative Blobs -->
     <div class="fixed top-[-10%] left-[-10%] w-[40vw] h-[40vw] rounded-full bg-indigo-600/20 mix-blend-screen filter blur-[100px] animate-blob pointer-events-none motion-reduce:animate-none"></div>
@@ -51,13 +58,13 @@
     <div class="fixed bottom-[-10%] left-[20%] w-[45vw] h-[45vw] rounded-full bg-blue-600/20 mix-blend-screen filter blur-[100px] animate-blob pointer-events-none motion-reduce:animate-none" style="animation-delay: 4s;"></div>
 
     <!-- Main Glass Container -->
-    <div class="relative z-10 max-w-6xl mx-auto backdrop-blur-2xl bg-slate-900/50 border border-slate-700/50 shadow-[0_8px_32px_0_rgba(0,0,0,0.4)] rounded-3xl overflow-hidden flex flex-col">
+    <div class="relative z-10 max-w-7xl mx-auto backdrop-blur-2xl bg-slate-900/60 border border-slate-700/50 shadow-[0_8px_32px_0_rgba(0,0,0,0.4)] rounded-3xl overflow-hidden flex flex-col">
         
         <!-- Header -->
         <div class="bg-slate-800/40 backdrop-blur-md border-b border-slate-700/50 p-6 md:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
             <div class="text-center md:text-left">
-                <h1 class="text-2xl md:text-3xl font-bold text-white tracking-tight">Dự toán chi phí Bản quyền</h1>
-                <p class="text-slate-400 text-sm mt-1 font-medium">Lựa chọn cấu hình phù hợp với từng đối tượng khách hàng</p>
+                <h1 class="text-2xl md:text-3xl font-bold text-white tracking-tight">Hệ thống Dự toán IT & Cài Máy</h1>
+                <p class="text-slate-400 text-sm mt-1 font-medium">Báo giá bản quyền phần mềm theo lĩnh vực & Cấp phép</p>
             </div>
             <button 
                 id="copyBtn"
@@ -70,24 +77,33 @@
                 <svg id="copyIconSuccess" class="hidden text-emerald-400" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check">
                     <path d="M20 6 9 17l-5-5"/>
                 </svg>
-                <span id="copyBtnText">Copy cho Google Sheet</span>
+                <span id="copyBtnText">Copy báo giá (TSV)</span>
             </button>
         </div>
 
         <!-- Navigation Tabs -->
-        <div class="px-2 md:px-6 pt-6 flex gap-2 overflow-x-auto hide-scrollbar" id="tabContainer">
-            <button data-tab="tech" class="tab-btn flex items-center gap-2 px-5 py-3 rounded-t-xl font-semibold transition-all duration-300 ease-in-out cursor-pointer focus:outline-none focus:ring-2 focus:ring-indigo-500/50 whitespace-nowrap bg-indigo-600/20 text-indigo-300 border-b-2 border-indigo-500">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wrench"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-                Cài Win Dạo (KTV)
-            </button>
-            <button data-tab="design" class="tab-btn flex items-center gap-2 px-5 py-3 rounded-t-xl font-semibold transition-all duration-300 ease-in-out cursor-pointer focus:outline-none focus:ring-2 focus:ring-purple-500/50 whitespace-nowrap bg-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800/40 border-b-2 border-transparent">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-palette"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
-                Dân Design
-            </button>
-            <button data-tab="dev" class="tab-btn flex items-center gap-2 px-5 py-3 rounded-t-xl font-semibold transition-all duration-300 ease-in-out cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500/50 whitespace-nowrap bg-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800/40 border-b-2 border-transparent">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-terminal"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
-                Dân Dev
-            </button>
+        <div class="px-2 md:px-6 pt-4 flex gap-2 overflow-x-auto hide-scrollbar border-b border-slate-700/50" id="tabContainer">
+            <!-- Tabs will be rendered by JS -->
+        </div>
+
+        <!-- Role & Salary Info Card -->
+        <div class="px-4 py-5 md:px-8 bg-slate-800/20 border-b border-slate-700/50 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+                <div class="p-3 bg-indigo-500/20 rounded-xl border border-indigo-500/30 text-indigo-400" id="roleIcon">
+                    <!-- Icon injected by JS -->
+                </div>
+                <div>
+                    <h2 class="text-white font-bold text-lg" id="roleTitle">Kỹ thuật viên / Cài Win</h2>
+                    <p class="text-slate-400 text-sm flex items-center gap-2 mt-0.5">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-briefcase"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                        <span id="roleDesc">Xây dựng hệ thống boot, cứu hộ dữ liệu, cài đặt OS</span>
+                    </p>
+                </div>
+            </div>
+            <div class="bg-slate-900/60 p-3 px-5 rounded-xl border border-slate-700/50 shadow-inner flex flex-col items-end w-full md:w-auto">
+                <span class="text-slate-400 text-xs font-semibold uppercase tracking-wider">Mức lương tham khảo</span>
+                <span class="text-emerald-400 font-bold text-lg md:text-xl" id="roleSalary">10 - 25 Triệu VNĐ</span>
+            </div>
         </div>
 
         <!-- Filters: Tier & Billing Cycle -->
@@ -132,13 +148,13 @@
 
         <!-- Content (Table) -->
         <div class="px-2 md:px-6 py-0 overflow-x-auto flex-grow bg-slate-900/30">
-            <table class="w-full text-left border-collapse min-w-[600px]">
+            <table class="w-full text-left border-collapse min-w-[750px]">
                 <thead>
                     <tr class="text-slate-300 text-sm uppercase tracking-wider border-b border-slate-700/50">
                         <th class="p-4 font-bold w-12 text-center">STT</th>
-                        <th class="p-4 font-bold">Tên phần mềm / Hãng</th>
+                        <th class="p-4 font-bold">Tên phần mềm / Hệ thống</th>
                         <th class="p-4 font-bold hidden md:table-cell">Phân loại</th>
-                        <th class="p-4 font-bold hidden lg:table-cell">Cấp phép (<span id="colTierName">Doanh nghiệp</span>)</th>
+                        <th class="p-4 font-bold">Cấp phép (<span id="colTierName">Doanh nghiệp</span>)</th>
                         <th class="p-4 font-bold text-right">Đơn giá (VNĐ)</th>
                     </tr>
                 </thead>
@@ -162,15 +178,15 @@
                 
                 <div class="flex justify-between items-center py-3 border-b border-slate-700/50">
                     <span class="text-slate-400 font-medium flex flex-col">
-                        <span id="buildFeeLabel">Công build Bộ cứu hộ (Một lần):</span>
-                        <span class="text-xs text-slate-500 font-normal mt-0.5" id="buildFeeDesc">(Tối ưu WinPE, tích hợp Driver, viết Scripts...)</span>
+                        <span id="buildFeeLabel">Phí Triển khai & Cài đặt (Một lần):</span>
+                        <span class="text-xs text-slate-500 font-normal mt-0.5" id="buildFeeDesc">(Setup hệ thống, cấu hình môi trường, tối ưu OS...)</span>
                     </span>
                     <div class="flex items-center">
                         <input 
                             type="number" 
                             id="buildFeeInput"
                             value="5000000"
-                            class="w-36 text-right p-2 bg-slate-900/60 border border-slate-600/60 rounded-xl focus:bg-slate-800 focus:ring-4 focus:ring-indigo-400/30 focus:border-indigo-400/50 focus:outline-none transition-all duration-300 ease-in-out font-semibold text-white shadow-inner"
+                            class="w-32 md:w-36 text-right p-2 bg-slate-900/60 border border-slate-600/60 rounded-xl focus:bg-slate-800 focus:ring-4 focus:ring-indigo-400/30 focus:border-indigo-400/50 focus:outline-none transition-all duration-300 ease-in-out font-semibold text-white shadow-inner"
                         />
                         <span class="ml-2 font-bold text-white">VNĐ</span>
                     </div>
@@ -194,136 +210,196 @@
             </div>
         </div>
 
-        <!-- Disclaimer -->
-        <div class="bg-amber-900/20 backdrop-blur-sm p-5 md:px-8 border-t border-amber-800/40 text-amber-200/90 text-sm leading-relaxed" id="disclaimerBox">
-            <p class="flex items-start gap-3">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-triangle-alert flex-shrink-0 mt-0.5 text-amber-400">
-                    <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
-                    <path d="M12 9v4"/><path d="M12 17h.01"/>
-                </svg>
-                <span id="disclaimerText">
-                    <strong>Lưu ý quan trọng:</strong> Quy mô Doanh nghiệp đòi hỏi tuân thủ EULA nghiêm ngặt. Phần mềm dạng thuê bao sẽ trừ tiền định kỳ, trong khi công cài đặt/build hệ thống chỉ tính phí một lần.
-                </span>
-            </p>
-        </div>
-
     </div>
 
     <script>
-        // Data Structure Update:
-        // isSub: true -> Has monthly and yearly pricing
-        // isSub: false -> Perpetual / One-time fee (price stays same regardless of toggle)
+        // Icons configurations
+        const icons = {
+            tech: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wrench"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
+            office: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-building-2"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>',
+            design: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-palette"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>',
+            architecture: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-compass"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
+            video: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-film"><rect width="20" height="20" x="2" y="2" rx="2.18" ry="2.18"/><path d="M7 2v20"/><path d="M17 2v20"/><path d="M2 12h22"/><path d="M2 7h5"/><path d="M2 17h5"/><path d="M17 17h5"/><path d="M17 7h5"/></svg>',
+            audio: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-headphones"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>',
+            dev: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-terminal"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>',
+            data: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-database"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>',
+            accounting: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calculator"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>',
+            gamedev: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-gamepad-2"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg>',
+            streamer: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-radio"><path d="M4.9 19.1C3.1 17.3 2 14.8 2 12c0-2.8 1.1-5.3 2.9-7.1"/><path d="M19.1 4.9C20.9 6.7 22 9.2 22 12c0 2.8-1.1 5.3-2.9 7.1"/><path d="M7.7 16.3C6.5 15.1 5.8 13.6 5.8 12s.7-3.1 1.9-4.3"/><path d="M16.3 7.7C17.5 8.9 18.2 10.4 18.2 12s-.7 3.1-1.9 4.3"/><circle cx="12" cy="12" r="2"/></svg>',
+            manufacturing: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cog"><path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z"/><path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="M12 2v2"/><path d="M12 22v-2"/><path d="m17 20.66-1-1.73"/><path d="M11 5.07 10 3.34"/><path d="m20.66 17-1.73-1"/><path d="m3.34 7 1.73 1"/><path d="M14 12h8"/><path d="M2 12h2"/><path d="m20.66 7-1.73 1"/><path d="m3.34 17 1.73-1"/><path d="m17 3.34-1 1.73"/><path d="m11 18.93-1 1.73"/></svg>',
+            medical: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-microscope"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg>'
+        };
+
+        // Profession Info Meta Data
+        const professionMeta = {
+            tech: { title: 'Cài Win / Boot', name: 'Kỹ thuật viên IT', salary: '10 - 25 Triệu', fee: { community: 500000, personal: 1500000, enterprise: 5000000 }, desc: 'Xây dựng hệ thống boot, cứu hộ, cài đặt OS' },
+            office: { title: 'Văn phòng', name: 'Hành chính / Kế toán viên', salary: '8 - 25 Triệu', fee: { community: 300000, personal: 800000, enterprise: 2500000 }, desc: 'Soạn thảo, quản lý công việc, giao tiếp nội bộ' },
+            streamer: { title: 'Livestream/Creator', name: 'Streamer / Content Creator', salary: '15 - 100+ Triệu', fee: { community: 500000, personal: 1500000, enterprise: 3000000 }, desc: 'Setup OBS, vMix, Audio Routing, Capture Card' },
+            design: { title: 'Đồ họa (2D/UI)', name: 'Graphic / UI/UX Designer', salary: '12 - 35 Triệu', fee: { community: 300000, personal: 1000000, enterprise: 2500000 }, desc: 'Thiết kế nhận diện, giao diện Web/App, Vector' },
+            architecture: { title: 'Kiến trúc & 3D', name: 'Kiến trúc sư / 3D Artist', salary: '15 - 40 Triệu', fee: { community: 500000, personal: 1500000, enterprise: 4000000 }, desc: 'Dựng hình 3D, Render, Bản vẽ kỹ thuật CAD' },
+            video: { title: 'Dựng phim/VFX', name: 'Video Editor / VFX Artist', salary: '12 - 40 Triệu', fee: { community: 500000, personal: 1200000, enterprise: 3500000 }, desc: 'Cắt ghép Video, Kỹ xảo điện ảnh, Chỉnh màu' },
+            audio: { title: 'Sản xuất Âm nhạc', name: 'Music Producer / Audio Engineer', salary: '15 - 50 Triệu', fee: { community: 300000, personal: 1500000, enterprise: 5000000 }, desc: 'Thu âm, Hòa âm phối khí (DAW), Mixing & Mastering' },
+            dev: { title: 'Lập trình', name: 'Software / Web Developer', salary: '15 - 60+ Triệu', fee: { community: 500000, personal: 1500000, enterprise: 4000000 }, desc: 'IDE, Container, Quản lý Database, Runtime Env' },
+            data: { title: 'Dữ liệu & AI', name: 'Data Scientist / AI Engineer', salary: '20 - 80+ Triệu', fee: { community: 500000, personal: 2000000, enterprise: 6000000 }, desc: 'Phân tích dữ liệu, Machine Learning, Dashboard BI' },
+            manufacturing: { title: 'Cơ khí / CNC', name: 'Kỹ sư Cơ khí / CNC', salary: '12 - 35 Triệu', fee: { community: 500000, personal: 1500000, enterprise: 5000000 }, desc: 'Cài đặt CAD/CAM, phần mềm mô phỏng 3D' },
+            medical: { title: 'Nghiên cứu / Y tế', name: 'Nghiên cứu viên / Bác sĩ', salary: '15 - 40 Triệu', fee: { community: 500000, personal: 1500000, enterprise: 4000000 }, desc: 'Phần mềm thống kê, quản lý trích dẫn, DICOM viewer' },
+            accounting: { title: 'Kế toán & ERP', name: 'Kế toán trưởng / ERP Admin', salary: '15 - 45 Triệu', fee: { community: 500000, personal: 1500000, enterprise: 8000000 }, desc: 'Phần mềm kế toán, Quản trị Doanh nghiệp (ERP)' },
+            gamedev: { title: 'Làm Game', name: 'Game Developer / 3D Animator', salary: '15 - 50 Triệu', fee: { community: 500000, personal: 2000000, enterprise: 5000000 }, desc: 'Game Engine, Thiết kế nhân vật, Animation' }
+        };
+
+        // Master Database covering all fields (Updated with realistic market prices)
         const databases = {
             tech: [
-                { id: 1, name: 'MiniTool Partition Wizard', category: 'Phân vùng ổ cứng',
-                  tiers: { 
-                    community: { type: 'Free Edition', isSub: false, price: 0 }, 
-                    personal: { type: 'Pro (Vĩnh viễn)', isSub: false, price: 1500000 }, 
-                    enterprise: { type: 'Technician (Vĩnh viễn)', isSub: false, price: 7500000 } 
-                  } },
-                { id: 2, name: 'Acronis Cyber Protect', category: 'Sao lưu / Phục hồi',
-                  tiers: { 
-                    community: { type: 'Trial (30 ngày)', isSub: false, price: 0 }, 
-                    personal: { type: 'Standard (1 PC)', isSub: true, priceMonthly: 150000, priceYearly: 1500000 }, 
-                    enterprise: { type: 'Premium/Tech', isSub: true, priceMonthly: 300000, priceYearly: 3000000 } 
-                  } },
-                { id: 3, name: 'AOMEI Partition Assistant', category: 'Phân vùng / Backup',
-                  tiers: { 
-                    community: { type: 'Standard (Free)', isSub: false, price: 0 }, 
-                    personal: { type: 'Professional (Vĩnh viễn)', isSub: false, price: 1200000 }, 
-                    enterprise: { type: 'Technician (Vĩnh viễn)', isSub: false, price: 7500000 } 
-                  } },
-                { id: 4, name: 'EaseUS Data Recovery', category: 'Phục hồi dữ liệu',
-                  tiers: { 
-                    community: { type: 'Free (2GB)', isSub: false, price: 0 }, 
-                    personal: { type: 'Pro', isSub: true, priceMonthly: 200000, priceYearly: 1800000 }, 
-                    enterprise: { type: 'Technician', isSub: true, priceMonthly: 800000, priceYearly: 7500000 } 
-                  } },
-                { id: 5, name: 'Brave Browser', category: 'Trình duyệt Web',
-                  tiers: { community: { type: 'Open Source', isSub: false, price: 0 }, personal: { type: 'Open Source', isSub: false, price: 0 }, enterprise: { type: 'Open Source', isSub: false, price: 0 } } },
-                { id: 6, name: 'Symantec Ghost', category: 'Triển khai hệ thống',
-                  tiers: { community: { type: 'Không Free', isSub: false, price: 0 }, personal: { type: 'Ghost Suite (Vĩnh viễn)', isSub: false, price: 1250000 }, enterprise: { type: 'Enterprise (Vĩnh viễn)', isSub: false, price: 2500000 } } },
-                { id: 7, name: 'Macrium Reflect', category: 'Sao lưu / Phục hồi',
-                  tiers: { community: { type: 'Free (Cũ)', isSub: false, price: 0 }, personal: { type: 'Home (Vĩnh viễn)', isSub: false, price: 1800000 }, enterprise: { type: 'Tech (Vĩnh viễn)', isSub: false, price: 8750000 } } },
-                { id: 8, name: 'R-Studio', category: 'Phục hồi dữ liệu',
-                  tiers: { community: { type: 'Demo', isSub: false, price: 0 }, personal: { type: 'Standalone (Vĩnh viễn)', isSub: false, price: 2000000 }, enterprise: { type: 'Technician (Vĩnh viễn)', isSub: false, price: 22500000 } } },
-                { id: 9, name: 'TeraByte (Image for Win)', category: 'Sao lưu hệ thống',
-                  tiers: { community: { type: 'Trial (30 ngày)', isSub: false, price: 0 }, personal: { type: 'Standard (Vĩnh viễn)', isSub: false, price: 900000 }, enterprise: { type: 'Pro License (Vĩnh viễn)', isSub: false, price: 1500000 } } },
-                { id: 10, name: 'AIDA64', category: 'Kiểm tra phần cứng',
-                  tiers: { community: { type: 'Trial (30 ngày)', isSub: false, price: 0 }, personal: { type: 'Extreme (Vĩnh viễn)', isSub: false, price: 1200000 }, enterprise: { type: 'Engineer (Vĩnh viễn)', isSub: false, price: 5000000 } } },
-                { id: 11, name: 'HWMonitor Pro', category: 'Thông tin hệ thống',
-                  tiers: { community: { type: 'Free', isSub: false, price: 0 }, personal: { type: 'Standard (Vĩnh viễn)', isSub: false, price: 600000 }, enterprise: { type: 'Pro (Vĩnh viễn)', isSub: false, price: 1200000 } } },
-                { id: 12, name: 'AnyDesk', category: 'Điều khiển từ xa',
-                  tiers: { community: { type: 'Cá nhân (Free)', isSub: false, price: 0 }, personal: { type: 'Solo', isSub: true, priceMonthly: 350000, priceYearly: 3500000 }, enterprise: { type: 'Professional', isSub: true, priceMonthly: 450000, priceYearly: 4500000 } } },
-                { id: 13, name: 'Paragon Hard Disk Mgr', category: 'Quản lý ổ cứng',
-                  tiers: { community: { type: 'Community Free', isSub: false, price: 0 }, personal: { type: 'Advanced (Vĩnh viễn)', isSub: false, price: 2000000 }, enterprise: { type: 'Tech License (Vĩnh viễn)', isSub: false, price: 10000000 } } },
-                { id: 14, name: 'VMware Workstation Pro', category: 'Máy ảo',
-                  tiers: { community: { type: 'Free (Personal Use)', isSub: false, price: 0 }, personal: { type: 'Free (Personal Use)', isSub: false, price: 0 }, enterprise: { type: 'Commercial Sub', isSub: true, priceMonthly: 300000, priceYearly: 3000000 } } },
-                { id: 15, name: 'Oracle VM VirtualBox', category: 'Máy ảo',
-                  tiers: { community: { type: 'Open Source', isSub: false, price: 0 }, personal: { type: 'Open Source', isSub: false, price: 0 }, enterprise: { type: 'Ext Pack (Thương mại)', isSub: false, price: 1250000 } } }
+                { name: 'Microsoft Windows 11 Pro', category: 'Hệ điều hành', tiers: { community: { type: 'Bản chưa KH / Crack', isSub: false, price: 0 }, personal: { type: 'Retail Key (Vĩnh viễn)', isSub: false, price: 4500000 }, enterprise: { type: 'Volume License (OVS)', isSub: false, price: 7500000 } } },
+                { name: 'MiniTool Partition Wizard', category: 'Phân vùng ổ cứng', tiers: { community: { type: 'Free Edition', isSub: false, price: 0 }, personal: { type: 'Pro (Vĩnh viễn)', isSub: false, price: 1500000 }, enterprise: { type: 'Technician (Vĩnh viễn)', isSub: false, price: 7500000 } } },
+                { name: 'Acronis Cyber Protect', category: 'Sao lưu / Phục hồi', tiers: { community: { type: 'Trial', isSub: false, price: 0 }, personal: { type: 'Standard (1 PC)', isSub: true, priceMonthly: 150000, priceYearly: 1500000 }, enterprise: { type: 'Premium/Tech', isSub: true, priceMonthly: 300000, priceYearly: 3000000 } } },
+                { name: 'EaseUS Data Recovery', category: 'Phục hồi dữ liệu', tiers: { community: { type: 'Free (2GB)', isSub: false, price: 0 }, personal: { type: 'Pro', isSub: true, priceMonthly: 200000, priceYearly: 1800000 }, enterprise: { type: 'Technician', isSub: true, priceMonthly: 800000, priceYearly: 7500000 } } },
+                { name: 'Macrium Reflect', category: 'Sao lưu / Phục hồi', tiers: { community: { type: 'Free (Cũ)', isSub: false, price: 0 }, personal: { type: 'Home (Vĩnh viễn)', isSub: false, price: 1800000 }, enterprise: { type: 'Tech (Vĩnh viễn)', isSub: false, price: 8750000 } } },
+                { name: 'R-Studio', category: 'Phục hồi dữ liệu', tiers: { community: { type: 'Demo', isSub: false, price: 0 }, personal: { type: 'Standalone (Vĩnh viễn)', isSub: false, price: 2000000 }, enterprise: { type: 'Technician (Vĩnh viễn)', isSub: false, price: 22500000 } } },
+                { name: 'AIDA64', category: 'Kiểm tra phần cứng', tiers: { community: { type: 'Trial (30 ngày)', isSub: false, price: 0 }, personal: { type: 'Extreme (Vĩnh viễn)', isSub: false, price: 1200000 }, enterprise: { type: 'Engineer (Vĩnh viễn)', isSub: false, price: 5000000 } } },
+                { name: 'AnyDesk', category: 'Điều khiển từ xa', tiers: { community: { type: 'Cá nhân (Free)', isSub: false, price: 0 }, personal: { type: 'Solo', isSub: true, priceMonthly: 350000, priceYearly: 3500000 }, enterprise: { type: 'Professional', isSub: true, priceMonthly: 450000, priceYearly: 4500000 } } },
+                { name: 'VMware Workstation Pro', category: 'Máy ảo', tiers: { community: { type: 'Free (Personal Use)', isSub: false, price: 0 }, personal: { type: 'Free (Personal Use)', isSub: false, price: 0 }, enterprise: { type: 'Commercial Sub', isSub: true, priceMonthly: 300000, priceYearly: 3000000 } } }
+            ],
+            office: [
+                { name: 'Microsoft Windows 11 Pro', category: 'Hệ điều hành', tiers: { community: { type: 'Cài sẵn (OEM)', isSub: false, price: 0 }, personal: { type: 'Retail Key', isSub: false, price: 4500000 }, enterprise: { type: 'Volume License', isSub: false, price: 7500000 } } },
+                { name: 'Microsoft 365 (Office)', category: 'Tin học văn phòng', tiers: { community: { type: 'Office Online (Free)', isSub: false, price: 0 }, personal: { type: 'Personal', isSub: true, priceMonthly: 150000, priceYearly: 1500000 }, enterprise: { type: 'Business Standard', isSub: true, priceMonthly: 300000, priceYearly: 3600000 } } },
+                { name: 'Google Workspace', category: 'Làm việc nhóm', tiers: { community: { type: 'Gmail Cá nhân (Free)', isSub: false, price: 0 }, personal: { type: 'Google One 2TB', isSub: true, priceMonthly: 225000, priceYearly: 2250000 }, enterprise: { type: 'Business Starter/User', isSub: true, priceMonthly: 150000, priceYearly: 1800000 } } },
+                { name: 'Adobe Acrobat Pro', category: 'Xử lý PDF', tiers: { community: { type: 'Acrobat Reader (Free)', isSub: false, price: 0 }, personal: { type: 'Pro', isSub: true, priceMonthly: 350000, priceYearly: 4000000 }, enterprise: { type: 'Pro for Teams', isSub: true, priceMonthly: 450000, priceYearly: 5000000 } } },
+                { name: 'Foxit PDF Editor', category: 'Xử lý PDF', tiers: { community: { type: 'Foxit Reader (Free)', isSub: false, price: 0 }, personal: { type: 'Pro (Vĩnh viễn)', isSub: false, price: 4500000 }, enterprise: { type: 'Pro Subscription', isSub: true, priceMonthly: 250000, priceYearly: 2500000 } } },
+                { name: '1Password', category: 'Quản lý mật khẩu', tiers: { community: { type: 'Trial', isSub: false, price: 0 }, personal: { type: 'Individual', isSub: true, priceMonthly: 75000, priceYearly: 900000 }, enterprise: { type: 'Business/User', isSub: true, priceMonthly: 200000, priceYearly: 2400000 } } },
+                { name: 'Zoom Workspace', category: 'Họp trực tuyến', tiers: { community: { type: 'Basic (Giới hạn 40p)', isSub: false, price: 0 }, personal: { type: 'Pro', isSub: true, priceMonthly: 350000, priceYearly: 3500000 }, enterprise: { type: 'Business', isSub: true, priceMonthly: 500000, priceYearly: 5000000 } } },
+                { name: 'Unikey / Zalo / Telegram', category: 'Tiện ích / Giao tiếp', tiers: { community: { type: 'Free', isSub: false, price: 0 }, personal: { type: 'Free', isSub: false, price: 0 }, enterprise: { type: 'Free / Zalo OA', isSub: false, price: 0 } } }
+            ],
+            streamer: [
+                { name: 'vMix', category: 'Live Production', tiers: { community: { type: 'Basic (Free)', isSub: false, price: 0 }, personal: { type: 'HD (Vĩnh viễn)', isSub: false, price: 1500000 }, enterprise: { type: 'Pro (Vĩnh viễn)', isSub: false, price: 30000000 } } },
+                { name: 'OBS Studio', category: 'Broadcaster Software', tiers: { community: { type: 'Open Source', isSub: false, price: 0 }, personal: { type: 'Open Source', isSub: false, price: 0 }, enterprise: { type: 'Open Source', isSub: false, price: 0 } } },
+                { name: 'XSplit Broadcaster', category: 'Live Streaming', tiers: { community: { type: 'Free (Có Logo)', isSub: false, price: 0 }, personal: { type: 'Premium', isSub: true, priceMonthly: 120000, priceYearly: 750000 }, enterprise: { type: 'Lifetime', isSub: false, price: 5000000 } } },
+                { name: 'Voicemeeter Potato', category: 'Audio Mixer Ảo', tiers: { community: { type: 'Donationware (Free)', isSub: false, price: 0 }, personal: { type: 'Donation Key', isSub: false, price: 500000 }, enterprise: { type: 'Commercial Key', isSub: false, price: 2500000 } } },
+                { name: 'Restream.io', category: 'Multistreaming', tiers: { community: { type: 'Basic (Free)', isSub: false, price: 0 }, personal: { type: 'Standard', isSub: true, priceMonthly: 450000, priceYearly: 5000000 }, enterprise: { type: 'Professional', isSub: true, priceMonthly: 1200000, priceYearly: 12000000 } } },
+                { name: 'Adobe Premiere Pro', category: 'Edit Highlight Video', tiers: { community: { type: 'Trial (7 ngày)', isSub: false, price: 0 }, personal: { type: 'Cá nhân', isSub: true, priceMonthly: 550000, priceYearly: 6000000 }, enterprise: { type: 'Teams', isSub: true, priceMonthly: 900000, priceYearly: 9500000 } } }
             ],
             design: [
-                { id: 1, name: 'Adobe Creative Cloud', category: 'Đồ họa đa phương tiện',
-                  tiers: { community: { type: 'Trial (7 ngày)', isSub: false, price: 0 }, personal: { type: 'Cá nhân', isSub: true, priceMonthly: 1500000, priceYearly: 15500000 }, enterprise: { type: 'Teams', isSub: true, priceMonthly: 2500000, priceYearly: 25000000 } } },
-                { id: 2, name: 'Autodesk AutoCAD', category: 'Bản vẽ kỹ thuật (CAD)',
-                  tiers: { community: { type: 'Sinh viên (Free)', isSub: false, price: 0 }, personal: { type: 'AutoCAD LT', isSub: true, priceMonthly: 1200000, priceYearly: 12000000 }, enterprise: { type: 'Full 3D', isSub: true, priceMonthly: 4500000, priceYearly: 46800000 } } },
-                { id: 3, name: 'CorelDRAW Graphics Suite', category: 'Đồ họa Vector',
-                  tiers: { community: { type: 'Trial (15 ngày)', isSub: false, price: 0 }, personal: { type: 'Standard (Vĩnh viễn)', isSub: false, price: 8500000 }, enterprise: { type: 'Suite Pro (Vĩnh viễn)', isSub: false, price: 18500000 } } },
-                { id: 4, name: 'DaVinci Resolve', category: 'Dựng & Chỉnh màu Video',
-                  tiers: { community: { type: 'Free Edition', isSub: false, price: 0 }, personal: { type: 'Studio (Vĩnh viễn)', isSub: false, price: 7500000 }, enterprise: { type: 'Studio (Vĩnh viễn)', isSub: false, price: 7500000 } } },
-                { id: 5, name: 'Figma', category: 'UI/UX Design',
-                  tiers: { community: { type: 'Free (3 Files)', isSub: false, price: 0 }, personal: { type: 'Professional', isSub: true, priceMonthly: 350000, priceYearly: 3500000 }, enterprise: { type: 'Organization', isSub: true, priceMonthly: 1100000, priceYearly: 11500000 } } },
-                { id: 6, name: 'Maxon Cinema 4D', category: 'Đồ họa 3D',
-                  tiers: { community: { type: 'Trial (14 ngày)', isSub: false, price: 0 }, personal: { type: 'Cá nhân', isSub: true, priceMonthly: 1800000, priceYearly: 16500000 }, enterprise: { type: 'Teams', isSub: true, priceMonthly: 2500000, priceYearly: 22000000 } } },
-                { id: 7, name: 'Affinity Suite (All apps)', category: 'Đồ họa 2D',
-                  tiers: { community: { type: 'Trial (30 ngày)', isSub: false, price: 0 }, personal: { type: 'Universal (Vĩnh viễn)', isSub: false, price: 4200000 }, enterprise: { type: 'Business (Vĩnh viễn)', isSub: false, price: 4200000 } } },
-                { id: 8, name: 'Envato Elements', category: 'Thư viện Assets',
-                  tiers: { community: { type: 'Free Items', isSub: false, price: 0 }, personal: { type: 'Cá nhân', isSub: true, priceMonthly: 500000, priceYearly: 4000000 }, enterprise: { type: 'Teams', isSub: true, priceMonthly: 900000, priceYearly: 8500000 } } }
+                { name: 'Adobe Creative Cloud', category: 'Đồ họa đa phương tiện', tiers: { community: { type: 'Trial (7 ngày)', isSub: false, price: 0 }, personal: { type: 'Cá nhân', isSub: true, priceMonthly: 1500000, priceYearly: 15500000 }, enterprise: { type: 'Teams/User', isSub: true, priceMonthly: 2500000, priceYearly: 25000000 } } },
+                { name: 'Figma', category: 'UI/UX Design', tiers: { community: { type: 'Free (3 Files)', isSub: false, price: 0 }, personal: { type: 'Professional', isSub: true, priceMonthly: 350000, priceYearly: 3500000 }, enterprise: { type: 'Organization', isSub: true, priceMonthly: 1100000, priceYearly: 11500000 } } },
+                { name: 'CorelDRAW Graphics Suite', category: 'Đồ họa Vector', tiers: { community: { type: 'Trial (15 ngày)', isSub: false, price: 0 }, personal: { type: 'Standard (Vĩnh viễn)', isSub: false, price: 8500000 }, enterprise: { type: 'Suite Pro (Vĩnh viễn)', isSub: false, price: 18500000 } } },
+                { name: 'Affinity Suite (All apps)', category: 'Đồ họa 2D', tiers: { community: { type: 'Trial (30 ngày)', isSub: false, price: 0 }, personal: { type: 'Universal (Vĩnh viễn)', isSub: false, price: 4200000 }, enterprise: { type: 'Business (Vĩnh viễn)', isSub: false, price: 4200000 } } },
+                { name: 'Canva', category: 'Thiết kế nhanh', tiers: { community: { type: 'Free', isSub: false, price: 0 }, personal: { type: 'Pro', isSub: true, priceMonthly: 150000, priceYearly: 1300000 }, enterprise: { type: 'Teams/User', isSub: true, priceMonthly: 200000, priceYearly: 2000000 } } },
+                { name: 'Envato Elements', category: 'Thư viện Assets', tiers: { community: { type: 'Free Items', isSub: false, price: 0 }, personal: { type: 'Cá nhân', isSub: true, priceMonthly: 500000, priceYearly: 4000000 }, enterprise: { type: 'Teams', isSub: true, priceMonthly: 900000, priceYearly: 8500000 } } }
+            ],
+            architecture: [
+                { name: 'Autodesk AutoCAD', category: 'Bản vẽ kỹ thuật (CAD)', tiers: { community: { type: 'Sinh viên (Free)', isSub: false, price: 0 }, personal: { type: 'AutoCAD LT', isSub: true, priceMonthly: 1200000, priceYearly: 12000000 }, enterprise: { type: 'Full 3D', isSub: true, priceMonthly: 4500000, priceYearly: 50000000 } } },
+                { name: 'SketchUp', category: 'Dựng hình 3D', tiers: { community: { type: 'Free (Web)', isSub: false, price: 0 }, personal: { type: 'Pro', isSub: true, priceMonthly: 750000, priceYearly: 8500000 }, enterprise: { type: 'Studio', isSub: true, priceMonthly: 1500000, priceYearly: 18000000 } } },
+                { name: 'Lumion', category: 'Render Kiến trúc', tiers: { community: { type: 'Trial (14 ngày)', isSub: false, price: 0 }, personal: { type: 'Standard (1 Năm)', isSub: false, price: 38000000 }, enterprise: { type: 'Pro (1 Năm)', isSub: false, price: 80000000 } } },
+                { name: 'Chaos V-Ray', category: 'Công cụ Render', tiers: { community: { type: 'Trial (30 ngày)', isSub: false, price: 0 }, personal: { type: 'Solo', isSub: true, priceMonthly: 1200000, priceYearly: 10000000 }, enterprise: { type: 'Premium', isSub: true, priceMonthly: 1800000, priceYearly: 15000000 } } },
+                { name: 'Autodesk Revit', category: 'Mô hình BIM', tiers: { community: { type: 'Sinh viên (Free)', isSub: false, price: 0 }, personal: { type: 'Revit LT', isSub: true, priceMonthly: 1500000, priceYearly: 14000000 }, enterprise: { type: 'Full Revit', isSub: true, priceMonthly: 7000000, priceYearly: 75000000 } } },
+                { name: 'Enscape', category: 'Real-time Render', tiers: { community: { type: 'Trial (14 ngày)', isSub: false, price: 0 }, personal: { type: 'Fixed Seat', isSub: true, priceMonthly: 1200000, priceYearly: 13000000 }, enterprise: { type: 'Floating', isSub: true, priceMonthly: 2000000, priceYearly: 22000000 } } }
+            ],
+            manufacturing: [
+                { name: 'SolidWorks', category: 'Thiết kế 3D / CAD', tiers: { community: { type: 'Student Edition', isSub: false, price: 2500000 }, personal: { type: 'Standard (Vĩnh viễn)', isSub: false, price: 100000000 }, enterprise: { type: 'Premium (Vĩnh viễn)', isSub: false, price: 200000000 } } },
+                { name: 'Mastercam', category: 'Lập trình Gia công CNC', tiers: { community: { type: 'Demo / HLE', isSub: false, price: 0 }, personal: { type: 'Entry Level', isSub: false, price: 50000000 }, enterprise: { type: 'Full 3D/5-Axis', isSub: false, price: 300000000 } } },
+                { name: 'AutoCAD Mechanical', category: 'Bản vẽ Chế tạo', tiers: { community: { type: 'Trial / Sinh viên', isSub: false, price: 0 }, personal: { type: 'Cá nhân', isSub: true, priceMonthly: 1200000, priceYearly: 12000000 }, enterprise: { type: 'Doanh nghiệp', isSub: true, priceMonthly: 4500000, priceYearly: 45000000 } } },
+                { name: 'Autodesk Fusion 360', category: 'CAD / CAM / CAE', tiers: { community: { type: 'Personal (Free)', isSub: false, price: 0 }, personal: { type: 'Commercial', isSub: true, priceMonthly: 1500000, priceYearly: 14000000 }, enterprise: { type: 'Kèm Extensions', isSub: true, priceMonthly: 4000000, priceYearly: 40000000 } } },
+                { name: 'Ultimaker Cura', category: 'Slicer (In 3D)', tiers: { community: { type: 'Free Open Source', isSub: false, price: 0 }, personal: { type: 'Free Open Source', isSub: false, price: 0 }, enterprise: { type: 'Enterprise Edition', isSub: true, priceMonthly: 750000, priceYearly: 7500000 } } }
+            ],
+            video: [
+                { name: 'Adobe Premiere Pro', category: 'Dựng phim', tiers: { community: { type: 'Trial', isSub: false, price: 0 }, personal: { type: 'Cá nhân', isSub: true, priceMonthly: 550000, priceYearly: 6000000 }, enterprise: { type: 'Teams', isSub: true, priceMonthly: 900000, priceYearly: 9500000 } } },
+                { name: 'Adobe After Effects', category: 'Kỹ xảo (VFX)', tiers: { community: { type: 'Trial', isSub: false, price: 0 }, personal: { type: 'Cá nhân', isSub: true, priceMonthly: 550000, priceYearly: 6000000 }, enterprise: { type: 'Teams', isSub: true, priceMonthly: 900000, priceYearly: 9500000 } } },
+                { name: 'DaVinci Resolve', category: 'Chỉnh màu / Dựng', tiers: { community: { type: 'Free Edition', isSub: false, price: 0 }, personal: { type: 'Studio (Vĩnh viễn)', isSub: false, price: 7500000 }, enterprise: { type: 'Studio + Panel', isSub: false, price: 50000000 } } },
+                { name: 'Foundry Nuke', category: 'Compositing (VFX)', tiers: { community: { type: 'Non-commercial (Free)', isSub: false, price: 0 }, personal: { type: 'Nuke Indie (1 Năm)', isSub: false, price: 12500000 }, enterprise: { type: 'Nuke Studio (1 Năm)', isSub: false, price: 140000000 } } },
+                { name: 'Maxon Cinema 4D', category: 'Đồ họa 3D', tiers: { community: { type: 'Trial (14 ngày)', isSub: false, price: 0 }, personal: { type: 'Cá nhân', isSub: true, priceMonthly: 1800000, priceYearly: 16500000 }, enterprise: { type: 'Teams', isSub: true, priceMonthly: 2500000, priceYearly: 22000000 } } },
+                { name: 'Apple Final Cut Pro', category: 'Dựng phim (Mac)', tiers: { community: { type: 'Trial 90 ngày', isSub: false, price: 0 }, personal: { type: 'Vĩnh viễn', isSub: false, price: 7500000 }, enterprise: { type: 'Vĩnh viễn (Nhiều máy)', isSub: false, price: 7500000 } } }
+            ],
+            audio: [
+                { name: 'Ableton Live', category: 'Hòa âm / Sản xuất', tiers: { community: { type: 'Lite / Trial 90 ngày', isSub: false, price: 0 }, personal: { type: 'Standard (Vĩnh viễn)', isSub: false, price: 10000000 }, enterprise: { type: 'Suite (Vĩnh viễn)', isSub: false, price: 18500000 } } },
+                { name: 'Image-Line FL Studio', category: 'Beatmaking / Sản xuất', tiers: { community: { type: 'Trial (Không lưu project)', isSub: false, price: 0 }, personal: { type: 'Producer (Vĩnh viễn)', isSub: false, price: 5000000 }, enterprise: { type: 'All Plugins (Vĩnh viễn)', isSub: false, price: 12500000 } } },
+                { name: 'Avid Pro Tools', category: 'Thu âm / Mixing chuẩn', tiers: { community: { type: 'Intro (Free)', isSub: false, price: 0 }, personal: { type: 'Studio', isSub: true, priceMonthly: 750000, priceYearly: 7500000 }, enterprise: { type: 'Ultimate', isSub: true, priceMonthly: 2500000, priceYearly: 25000000 } } },
+                { name: 'Steinberg Cubase', category: 'Sản xuất / Thu âm', tiers: { community: { type: 'Trial 60 ngày', isSub: false, price: 0 }, personal: { type: 'Artist (Vĩnh viễn)', isSub: false, price: 8500000 }, enterprise: { type: 'Pro (Vĩnh viễn)', isSub: false, price: 14500000 } } },
+                { name: 'FabFilter Total Bundle', category: 'Mixing/Mastering Plugins', tiers: { community: { type: 'Trial 30 ngày', isSub: false, price: 0 }, personal: { type: 'Bundle (Vĩnh viễn)', isSub: false, price: 25000000 }, enterprise: { type: 'Bundle (Vĩnh viễn)', isSub: false, price: 25000000 } } },
+                { name: 'Native Instruments Kontakt', category: 'Sampler / Nhạc cụ ảo', tiers: { community: { type: 'Kontakt Player (Free)', isSub: false, price: 0 }, personal: { type: 'Kontakt Full (Vĩnh viễn)', isSub: false, price: 7500000 }, enterprise: { type: 'Komplete Ultimate', isSub: false, price: 30000000 } } }
             ],
             dev: [
-                { id: 1, name: 'JetBrains All Products Pack', category: 'IDE (Web/Java...)',
-                  tiers: { community: { type: 'CE Free / Trial', isSub: false, price: 0 }, personal: { type: 'Cá nhân', isSub: true, priceMonthly: 750000, priceYearly: 7500000 }, enterprise: { type: 'Doanh nghiệp', isSub: true, priceMonthly: 1800000, priceYearly: 18000000 } } },
-                { id: 2, name: 'Microsoft Visual Studio', category: 'IDE (.NET/C++)',
-                  tiers: { community: { type: 'Community (Free)', isSub: false, price: 0 }, personal: { type: 'Professional', isSub: true, priceMonthly: 3000000, priceYearly: 30500000 }, enterprise: { type: 'Enterprise', isSub: true, priceMonthly: 15000000, priceYearly: 150000000 } } },
-                { id: 3, name: 'Docker Desktop', category: 'Môi trường Container',
-                  tiers: { community: { type: 'Free (Cá nhân)', isSub: false, price: 0 }, personal: { type: 'Pro', isSub: true, priceMonthly: 150000, priceYearly: 1500000 }, enterprise: { type: 'Business/User', isSub: true, priceMonthly: 750000, priceYearly: 7500000 } } },
-                { id: 4, name: 'Navicat Premium', category: 'Quản lý Cơ sở dữ liệu',
-                  tiers: { community: { type: 'Lite Free / Trial', isSub: false, price: 0 }, personal: { type: 'Non-com (Vĩnh viễn)', isSub: false, price: 16000000 }, enterprise: { type: 'Commercial (Vĩnh viễn)', isSub: false, price: 35000000 } } },
-                { id: 5, name: 'Postman', category: 'API Testing / API Dev',
-                  tiers: { community: { type: 'Free Tier', isSub: false, price: 0 }, personal: { type: 'Basic', isSub: true, priceMonthly: 350000, priceYearly: 3500000 }, enterprise: { type: 'Professional', isSub: true, priceMonthly: 850000, priceYearly: 8500000 } } },
-                { id: 6, name: 'GitHub Copilot', category: 'AI Assistant',
-                  tiers: { community: { type: 'Sinh viên (Free)', isSub: false, price: 0 }, personal: { type: 'Individual', isSub: true, priceMonthly: 250000, priceYearly: 2500000 }, enterprise: { type: 'Business', isSub: true, priceMonthly: 500000, priceYearly: 5000000 } } },
-                { id: 7, name: 'Visual Studio Code', category: 'Trình soạn thảo mã',
-                  tiers: { community: { type: 'Mã nguồn mở', isSub: false, price: 0 }, personal: { type: 'Mã nguồn mở', isSub: false, price: 0 }, enterprise: { type: 'Mã nguồn mở', isSub: false, price: 0 } } },
-                { id: 8, name: 'TablePlus', category: 'Quản lý CSDL (Nhẹ)',
-                  tiers: { community: { type: 'Free (2 Tabs)', isSub: false, price: 0 }, personal: { type: 'Basic (Vĩnh viễn)', isSub: false, price: 2200000 }, enterprise: { type: 'Standard (Vĩnh viễn)', isSub: false, price: 3000000 } } }
+                { name: 'JetBrains All Products Pack', category: 'IDE (Web/Java/Python)', tiers: { community: { type: 'CE Free / Trial', isSub: false, price: 0 }, personal: { type: 'Cá nhân', isSub: true, priceMonthly: 450000, priceYearly: 4400000 }, enterprise: { type: 'Doanh nghiệp', isSub: true, priceMonthly: 2000000, priceYearly: 19500000 } } },
+                { name: 'Microsoft Visual Studio', category: 'IDE (.NET/C++)', tiers: { community: { type: 'Community (Free)', isSub: false, price: 0 }, personal: { type: 'Professional', isSub: true, priceMonthly: 3000000, priceYearly: 20000000 }, enterprise: { type: 'Enterprise', isSub: true, priceMonthly: 15000000, priceYearly: 150000000 } } },
+                { name: 'Docker Desktop', category: 'Môi trường Container', tiers: { community: { type: 'Free (Cá nhân)', isSub: false, price: 0 }, personal: { type: 'Pro', isSub: true, priceMonthly: 150000, priceYearly: 1500000 }, enterprise: { type: 'Business/User', isSub: true, priceMonthly: 750000, priceYearly: 7200000 } } },
+                { name: 'Navicat Premium', category: 'Quản lý Cơ sở dữ liệu', tiers: { community: { type: 'Lite Free / Trial', isSub: false, price: 0 }, personal: { type: 'Non-com (Vĩnh viễn)', isSub: false, price: 16000000 }, enterprise: { type: 'Commercial (Vĩnh viễn)', isSub: false, price: 35000000 } } },
+                { name: 'GitHub Copilot', category: 'AI Assistant', tiers: { community: { type: 'Sinh viên (Free)', isSub: false, price: 0 }, personal: { type: 'Individual', isSub: true, priceMonthly: 250000, priceYearly: 2500000 }, enterprise: { type: 'Business', isSub: true, priceMonthly: 500000, priceYearly: 5000000 } } },
+                { name: 'Postman', category: 'API Testing', tiers: { community: { type: 'Free Tier', isSub: false, price: 0 }, personal: { type: 'Basic', isSub: true, priceMonthly: 350000, priceYearly: 3500000 }, enterprise: { type: 'Professional', isSub: true, priceMonthly: 850000, priceYearly: 8500000 } } }
+            ],
+            data: [
+                { name: 'Tableau Desktop', category: 'Data Visualization', tiers: { community: { type: 'Public (Free)', isSub: false, price: 0 }, personal: { type: 'Creator', isSub: true, priceMonthly: 1800000, priceYearly: 21000000 }, enterprise: { type: 'Creator + Server', isSub: true, priceMonthly: 3000000, priceYearly: 35000000 } } },
+                { name: 'Microsoft Power BI', category: 'Data Dashboard', tiers: { community: { type: 'Desktop (Free)', isSub: false, price: 0 }, personal: { type: 'Pro', isSub: true, priceMonthly: 250000, priceYearly: 3000000 }, enterprise: { type: 'Premium/User', isSub: true, priceMonthly: 500000, priceYearly: 6000000 } } },
+                { name: 'JetBrains DataGrip', category: 'Database IDE', tiers: { community: { type: 'Trial (30 ngày)', isSub: false, price: 0 }, personal: { type: 'Cá nhân', isSub: true, priceMonthly: 250000, priceYearly: 2500000 }, enterprise: { type: 'Doanh nghiệp', isSub: true, priceMonthly: 600000, priceYearly: 6000000 } } },
+                { name: 'MATLAB', category: 'Tính toán kỹ thuật', tiers: { community: { type: 'Trial / Sinh viên', isSub: false, price: 0 }, personal: { type: 'Standard (1 Năm)', isSub: false, price: 22000000 }, enterprise: { type: 'Commercial (1 Năm)', isSub: false, price: 55000000 } } },
+                { name: 'Anaconda / Jupyter', category: 'Python Data Science Env', tiers: { community: { type: 'Open Source', isSub: false, price: 0 }, personal: { type: 'Pro', isSub: true, priceMonthly: 350000, priceYearly: 3500000 }, enterprise: { type: 'Business', isSub: true, priceMonthly: 1200000, priceYearly: 14000000 } } }
+            ],
+            medical: [
+                { name: 'SPSS Statistics', category: 'Thống kê Nghiên cứu', tiers: { community: { type: 'Trial (30 ngày)', isSub: false, price: 0 }, personal: { type: 'Sinh viên (1 Năm)', isSub: false, price: 2500000 }, enterprise: { type: 'Base Edition', isSub: true, priceMonthly: 3000000, priceYearly: 35000000 } } },
+                { name: 'GraphPad Prism', category: 'Biểu đồ / Thống kê Y sinh', tiers: { community: { type: 'Trial', isSub: false, price: 0 }, personal: { type: 'Personal', isSub: true, priceMonthly: 600000, priceYearly: 6000000 }, enterprise: { type: 'Corporate', isSub: true, priceMonthly: 1500000, priceYearly: 15000000 } } },
+                { name: 'EndNote', category: 'Quản lý Tài liệu trích dẫn', tiers: { community: { type: 'Trial (30 ngày)', isSub: false, price: 0 }, personal: { type: 'Student (Vĩnh viễn)', isSub: false, price: 3000000 }, enterprise: { type: 'Full Commercial', isSub: false, price: 8000000 } } },
+                { name: 'RadiAnt DICOM Viewer', category: 'Đọc ảnh Y khoa (MRI, CT)', tiers: { community: { type: 'Trial', isSub: false, price: 0 }, personal: { type: 'CD/DVD Plan', isSub: true, priceMonthly: 200000, priceYearly: 2000000 }, enterprise: { type: 'Hospital Plan', isSub: true, priceMonthly: 1000000, priceYearly: 10000000 } } },
+                { name: 'NVivo', category: 'Phân tích dữ liệu định tính', tiers: { community: { type: 'Trial (14 ngày)', isSub: false, price: 0 }, personal: { type: 'Student (1 Năm)', isSub: false, price: 3000000 }, enterprise: { type: 'Commercial (1 Năm)', isSub: false, price: 35000000 } } }
+            ],
+            accounting: [
+                { name: 'MISA SME', category: 'Phần mềm Kế toán', tiers: { community: { type: 'Trial (15 ngày)', isSub: false, price: 0 }, personal: { type: 'Gói Standard (1 Năm)', isSub: false, price: 8000000 }, enterprise: { type: 'Gói Enterprise (1 Năm)', isSub: false, price: 15000000 } } },
+                { name: 'KiotViet / Sapo', category: 'Quản lý bán hàng', tiers: { community: { type: 'Trial', isSub: false, price: 0 }, personal: { type: 'Cơ bản', isSub: true, priceMonthly: 200000, priceYearly: 2400000 }, enterprise: { type: 'Nâng cao / Chuỗi', isSub: true, priceMonthly: 500000, priceYearly: 6000000 } } },
+                { name: 'Chữ ký số (VNPT/Viettel)', category: 'Kê khai thuế', tiers: { community: { type: 'Không hỗ trợ', isSub: false, price: 0 }, personal: { type: 'Token (1 Năm)', isSub: false, price: 1500000 }, enterprise: { type: 'Token Doanh nghiệp (3 Năm)', isSub: false, price: 3000000 } } },
+                { name: 'Phần mềm HTKK', category: 'Kê khai thuế Nhà nước', tiers: { community: { type: 'Miễn phí (Tổng cục Thuế)', isSub: false, price: 0 }, personal: { type: 'Miễn phí', isSub: false, price: 0 }, enterprise: { type: 'Miễn phí', isSub: false, price: 0 } } },
+                { name: 'SAP Business One', category: 'ERP Quản trị Doanh nghiệp', tiers: { community: { type: 'Không hỗ trợ', isSub: false, price: 0 }, personal: { type: 'Không bán lẻ', isSub: false, price: 0 }, enterprise: { type: 'Starter / Pro User (Năm)', isSub: false, price: 40000000 } } }
+            ],
+            gamedev: [
+                { name: 'Unity', category: 'Game Engine', tiers: { community: { type: 'Personal (Free <$100K)', isSub: false, price: 0 }, personal: { type: 'Pro', isSub: true, priceMonthly: 5000000, priceYearly: 50000000 }, enterprise: { type: 'Enterprise', isSub: true, priceMonthly: 8000000, priceYearly: 80000000 } } },
+                { name: 'Unreal Engine', category: 'Game Engine', tiers: { community: { type: 'Free (Royalty >$1M)', isSub: false, price: 0 }, personal: { type: 'Free (Royalty >$1M)', isSub: false, price: 0 }, enterprise: { type: 'Custom License / Seat', isSub: false, price: 40000000 } } },
+                { name: 'Autodesk Maya', category: '3D Animation', tiers: { community: { type: 'Sinh viên / Indie', isSub: false, price: 0 }, personal: { type: 'Cá nhân', isSub: true, priceMonthly: 5500000, priceYearly: 45000000 }, enterprise: { type: 'Teams', isSub: true, priceMonthly: 6000000, priceYearly: 55000000 } } },
+                { name: 'ZBrush', category: 'Điêu khắc 3D (Sculpting)', tiers: { community: { type: 'Trial (14 ngày)', isSub: false, price: 0 }, personal: { type: 'Cá nhân', isSub: true, priceMonthly: 1000000, priceYearly: 10000000 }, enterprise: { type: 'Teams', isSub: true, priceMonthly: 1500000, priceYearly: 15000000 } } },
+                { name: 'Substance 3D (Adobe)', category: 'Vẽ Texture 3D', tiers: { community: { type: 'Sinh viên (Free)', isSub: false, price: 0 }, personal: { type: 'Texturing Plan', isSub: true, priceMonthly: 500000, priceYearly: 5500000 }, enterprise: { type: 'Teams', isSub: true, priceMonthly: 2500000, priceYearly: 25000000 } } },
+                { name: 'FMOD Studio', category: 'Âm thanh Game (Audio Engine)', tiers: { community: { type: 'Indie Free (Ngân sách nhỏ)', isSub: false, price: 0 }, personal: { type: 'Indie Free', isSub: false, price: 0 }, enterprise: { type: 'Commercial (Trọn gói/Game)', isSub: false, price: 50000000 } } }
             ]
         };
 
         // Trạng thái ứng dụng
         let currentTab = 'tech';
         let currentTier = 'enterprise'; 
-        let currentBilling = 'yearly'; // 'monthly' hoặc 'yearly'
-        let softwareData = databases[currentTab];
-
+        let currentBilling = 'yearly'; 
+        
         const formatCurrency = (amount) => {
             return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount);
         };
 
-        const uiConfig = {
-            tech: { label: "Công build Bộ cứu hộ (Một lần):", desc: "(Tối ưu WinPE, tích hợp Driver, viết Scripts...)" },
-            design: { label: "Công Cài đặt & Tối ưu Máy (Một lần):", desc: "(Cài đặt Windows/macOS chuẩn, cân màu màn hình, tối ưu VGA...)" },
-            dev: { label: "Công Cài đặt Môi trường (Một lần):", desc: "(Cấu hình Path, Docker, IDEs, WSL2, Git, SSH Keys...)" }
+        // Khởi tạo Tabs UI
+        const renderTabs = () => {
+            const container = document.getElementById('tabContainer');
+            container.innerHTML = '';
+            
+            Object.keys(professionMeta).forEach(key => {
+                const meta = professionMeta[key];
+                const btn = document.createElement('button');
+                btn.setAttribute('data-tab', key);
+                
+                let activeClasses = "bg-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800/40 border-transparent";
+                if (key === currentTab) {
+                    activeClasses = "bg-indigo-600/20 text-indigo-300 border-indigo-500 ring-2 ring-indigo-500/50";
+                }
+
+                btn.className = `tab-btn flex items-center gap-2 px-4 py-3 rounded-t-xl font-semibold transition-all duration-300 ease-in-out cursor-pointer focus:outline-none focus:ring-2 focus:ring-indigo-500/50 whitespace-nowrap border-b-2 ${activeClasses}`;
+                btn.innerHTML = `${icons[key]} ${meta.title}`;
+                
+                btn.addEventListener('click', handleTabSwitch);
+                container.appendChild(btn);
+            });
         };
 
-        const tierDisclaimers = {
-            community: "<strong>Lưu ý:</strong> Gói Cộng đồng đa phần sử dụng phần mềm miễn phí, open source hoặc giới hạn tính năng. Chi phí chủ yếu nằm ở công sức cài đặt của kỹ thuật viên.",
-            personal: "<strong>Lưu ý:</strong> Giấy phép Cá nhân (Personal/Home) có mức giá phải chăng, chỉ hợp pháp khi sử dụng phi thương mại trên 1 thiết bị. Các phần mềm Thuê bao sẽ được làm mới định kỳ.",
-            enterprise: "<strong>Lưu ý:</strong> Quy mô Doanh nghiệp đòi hỏi tuân thủ EULA nghiêm ngặt. Phần mềm dạng thuê bao sẽ thanh toán định kỳ, trong khi công setup/cài đặt máy chỉ tính phí lần đầu."
+        // Cập nhật thẻ thông tin Role & Salary
+        const updateRoleInfo = () => {
+            const meta = professionMeta[currentTab];
+            document.getElementById('roleIcon').innerHTML = icons[currentTab];
+            document.getElementById('roleTitle').innerText = meta.name;
+            document.getElementById('roleSalary').innerText = meta.salary + " VNĐ";
+            document.getElementById('roleDesc').innerText = meta.desc;
         };
 
-        // Render bảng dữ liệu
+        // Render bảng dữ liệu phần mềm
         const renderTable = () => {
+            const softwareData = databases[currentTab];
             const tableBody = document.getElementById('tableBody');
             tableBody.innerHTML = ''; 
 
@@ -333,7 +409,6 @@
                 
                 const tierData = item.tiers[currentTier];
                 
-                // Logic tính giá theo chu kỳ nếu là Subscription
                 let finalPrice = 0;
                 let displayType = tierData.type;
 
@@ -346,15 +421,12 @@
 
                 const priceText = finalPrice === 0 ? 'Miễn phí' : formatCurrency(finalPrice);
 
-                // Styling dựa trên loại giấy phép
                 let licenseStyle = 'bg-slate-800 text-slate-300 border border-slate-700 shadow-sm';
                 if (finalPrice === 0) {
                     licenseStyle = 'bg-emerald-900/40 text-emerald-300 border border-emerald-800/50 shadow-sm backdrop-blur-sm';
                 } else if (!tierData.isSub) {
-                    // Mua đứt Vĩnh viễn -> Màu Chàm
                     licenseStyle = 'bg-indigo-900/40 text-indigo-300 border border-indigo-800/50 shadow-sm backdrop-blur-sm'; 
                 } else {
-                    // Thuê bao -> Màu Hổ phách
                     licenseStyle = 'bg-amber-900/40 text-amber-300 border border-amber-800/50 shadow-sm backdrop-blur-sm'; 
                 }
 
@@ -362,7 +434,7 @@
                     <td class="p-4 text-slate-400 text-center font-medium">${index + 1}</td>
                     <td class="p-4 font-semibold text-white">${item.name}</td>
                     <td class="p-4 text-slate-400 hidden md:table-cell">${item.category}</td>
-                    <td class="p-4 text-slate-400 hidden lg:table-cell">
+                    <td class="p-4 text-slate-400">
                         <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold ${licenseStyle}">
                             ${displayType}
                         </span>
@@ -375,7 +447,6 @@
             const tierNames = { community: 'Cộng đồng', personal: 'Cá nhân', enterprise: 'Doanh nghiệp' };
             document.getElementById('colTierName').innerText = tierNames[currentTier];
             
-            // Cập nhật text badge "Gói Tháng/Năm"
             const badge = document.getElementById('billingBadge');
             if (currentTier === 'community') {
                 badge.innerText = '(Miễn phí)';
@@ -386,6 +457,7 @@
 
         // Tính toán các tổng số
         const calculateTotals = () => {
+            const softwareData = databases[currentTab];
             const totalSoftwareCost = softwareData.reduce((acc, item) => {
                 const t = item.tiers[currentTier];
                 let itemPrice = t.isSub ? (currentBilling === 'monthly' ? t.priceMonthly : t.priceYearly) : t.price;
@@ -406,53 +478,23 @@
             const grandTotalEl = document.getElementById('grandTotal');
             grandTotalEl.innerText = formatCurrency(grandTotal);
             
-            grandTotalEl.className = 'font-extrabold text-transparent bg-clip-text ';
-            if (currentTab === 'tech') grandTotalEl.classList.add('bg-gradient-to-r', 'from-indigo-400', 'to-purple-400');
-            else if (currentTab === 'design') grandTotalEl.classList.add('bg-gradient-to-r', 'from-purple-400', 'to-pink-400');
-            else grandTotalEl.classList.add('bg-gradient-to-r', 'from-blue-400', 'to-cyan-400');
+            grandTotalEl.className = 'font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-400';
         };
 
         const adjustDefaultFee = () => {
             const buildFeeInput = document.getElementById('buildFeeInput');
-            let baseFee = 0;
-            if (currentTab === 'tech') {
-                if (currentTier === 'community') baseFee = 500000;
-                else if (currentTier === 'personal') baseFee = 1500000;
-                else baseFee = 5000000;
-            } else if (currentTab === 'design') {
-                if (currentTier === 'community') baseFee = 300000;
-                else if (currentTier === 'personal') baseFee = 1000000;
-                else baseFee = 2500000;
-            } else if (currentTab === 'dev') {
-                if (currentTier === 'community') baseFee = 500000;
-                else if (currentTier === 'personal') baseFee = 1500000;
-                else baseFee = 4000000;
-            }
-            buildFeeInput.value = baseFee;
+            const meta = professionMeta[currentTab];
+            buildFeeInput.value = meta.fee[currentTier];
         };
 
         const handleTabSwitch = (e) => {
-            const btn = e.currentTarget;
-            const newTab = btn.getAttribute('data-tab');
+            const newTab = e.currentTarget.getAttribute('data-tab');
             if (newTab === currentTab) return;
 
             currentTab = newTab;
-            softwareData = databases[currentTab];
-
-            document.querySelectorAll('.tab-btn').forEach(t => {
-                t.className = "tab-btn flex items-center gap-2 px-5 py-3 rounded-t-xl font-semibold transition-all duration-300 ease-in-out cursor-pointer focus:outline-none whitespace-nowrap bg-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800/40 border-b-2 border-transparent";
-            });
-
-            if (currentTab === 'tech') {
-                btn.className = "tab-btn flex items-center gap-2 px-5 py-3 rounded-t-xl font-semibold transition-all duration-300 ease-in-out cursor-pointer focus:outline-none focus:ring-2 focus:ring-indigo-500/50 whitespace-nowrap bg-indigo-600/20 text-indigo-300 border-b-2 border-indigo-500";
-            } else if (currentTab === 'design') {
-                btn.className = "tab-btn flex items-center gap-2 px-5 py-3 rounded-t-xl font-semibold transition-all duration-300 ease-in-out cursor-pointer focus:outline-none focus:ring-2 focus:ring-purple-500/50 whitespace-nowrap bg-purple-600/20 text-purple-300 border-b-2 border-purple-500";
-            } else if (currentTab === 'dev') {
-                btn.className = "tab-btn flex items-center gap-2 px-5 py-3 rounded-t-xl font-semibold transition-all duration-300 ease-in-out cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500/50 whitespace-nowrap bg-blue-600/20 text-blue-300 border-b-2 border-blue-500";
-            }
-
-            document.getElementById('buildFeeLabel').innerText = uiConfig[currentTab].label;
-            document.getElementById('buildFeeDesc').innerText = uiConfig[currentTab].desc;
+            
+            renderTabs();
+            updateRoleInfo();
             adjustDefaultFee();
             renderTable();
             calculateTotals();
@@ -472,7 +514,6 @@
             btn.classList.remove('bg-transparent', 'text-slate-400', 'hover:text-slate-200');
             btn.classList.add('bg-indigo-500', 'text-white', 'shadow-md', 'focus:ring-indigo-500');
 
-            document.getElementById('disclaimerText').innerHTML = tierDisclaimers[currentTier];
             adjustDefaultFee();
             renderTable();
             calculateTotals();
@@ -497,6 +538,7 @@
         };
 
         const handleCopyToGoogleSheet = () => {
+            const softwareData = databases[currentTab];
             const totalSoftwareCost = softwareData.reduce((acc, item) => {
                 const t = item.tiers[currentTier];
                 return acc + (t.isSub ? (currentBilling === 'monthly' ? t.priceMonthly : t.priceYearly) : t.price);
@@ -507,11 +549,11 @@
             const vat = subTotal * 0.1;
             const grandTotal = subTotal + vat;
 
-            let tabNameText = document.querySelector(`.tab-btn[data-tab="${currentTab}"]`).innerText.trim();
+            let tabNameText = professionMeta[currentTab].title;
             let tierNames = { community: 'CỘNG ĐỒNG (FREE)', personal: 'CÁ NHÂN', enterprise: 'DOANH NGHIỆP' };
             let billingName = currentTier === 'community' ? '' : (currentBilling === 'monthly' ? ' (GÓI THÁNG)' : ' (GÓI NĂM)');
             
-            let tsv = `BẢNG GIÁ ƯỚC TÍNH - GÓI: ${tabNameText.toUpperCase()} | QUY MÔ: ${tierNames[currentTier]}${billingName}\n\n`;
+            let tsv = `BẢNG GIÁ ƯỚC TÍNH - LĨNH VỰC: ${tabNameText.toUpperCase()} | QUY MÔ: ${tierNames[currentTier]}${billingName}\n\n`;
             tsv += "STT\tTên phần mềm / Hãng\tPhân loại\tHình thức Cấp phép (Ước tính)\tĐơn giá (VNĐ)\n";
             
             softwareData.forEach((item, index) => {
@@ -560,7 +602,7 @@
             btn.classList.add('bg-emerald-600/80', 'border-emerald-500/50');
 
             setTimeout(() => {
-                btnText.innerText = 'Copy cho Google Sheet';
+                btnText.innerText = 'Copy báo giá (TSV)';
                 defaultIcon.classList.remove('hidden');
                 successIcon.classList.add('hidden');
                 btn.classList.add('bg-indigo-600/80', 'border-indigo-500/50');
@@ -568,15 +610,16 @@
             }, 2000);
         };
 
-        // Event Listeners
+        // Event Listeners initialization
         document.addEventListener('DOMContentLoaded', () => {
+            renderTabs();
+            updateRoleInfo();
             renderTable();
             calculateTotals();
 
             document.getElementById('buildFeeInput').addEventListener('input', calculateTotals);
             document.getElementById('copyBtn').addEventListener('click', handleCopyToGoogleSheet);
 
-            document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', handleTabSwitch));
             document.querySelectorAll('.tier-btn').forEach(btn => btn.addEventListener('click', handleTierSwitch));
             document.querySelectorAll('.billing-btn').forEach(btn => btn.addEventListener('click', handleBillingSwitch));
         });
